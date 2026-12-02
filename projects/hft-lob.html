@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An allocation-free hot path for replaying a full day of NASDAQ order flow, checked against an independent model.">
+  <meta name="theme-color" content="#fafaf7">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="NASDAQ Limit Order Book | Ronak Mahajan">
+  <meta property="og:description" content="An allocation-free hot path for replaying a full day of NASDAQ order flow, checked against an independent model.">
+  <meta property="og:url" content="https://ronak-mahajan.github.io/projects/hft-lob.html">
+  <meta property="og:image" content="https://ronak-mahajan.github.io/media/aether.jpg">
+  <link rel="canonical" href="https://ronak-mahajan.github.io/projects/hft-lob.html">
+  <link rel="icon" href="../media/favicon.png">
+  <link rel="stylesheet" href="../style.css">
+
+  <script defer src="../site.js"></script>
+  <title>NASDAQ Limit Order Book | Ronak Mahajan</title>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap nav">
+    <a class="mark" href="../index.html" aria-label="Ronak Mahajan, home"><span class="brand">Ronak Mahajan</span></a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#aether">Aether</a>
+      <a href="../index.html#about">About</a>
+    </nav>
+    <a class="nav-github" href="https://github.com/Ronak-Mahajan">GitHub</a>
+  </div>
+</header>
+<main class="wrap case" id="main">
+  <a href="../index.html#hft-lob" class="back text-link">All projects</a>
+  <p class="byline"> Systems <span class="case-slash">/</span> C++20 / TotalView-ITCH 5.0</p>
+  <h1>NASDAQ Limit Order Book</h1>
+  <p class="section-lede">An allocation-free hot path for replaying a full day of NASDAQ order flow, checked against an independent model.</p>
+  <div class="actions">
+    <a class="button primary" href="https://github.com/Ronak-Mahajan/hft-lob">Source on GitHub</a>
+
+
+  </div>
+  <div class="case-metric"><strong>368.4M</strong><span class="mono">messages / one recorded session</span></div>
+  <figure class="latency"><figcaption>Replay latency per message</figcaption>
+  <div class="bars"><div class="timing"><span>p50</span><i aria-hidden="true" style="width:10.595238095238095%"></i><strong>178 ns</strong></div><div class="timing"><span>p90</span><i aria-hidden="true" style="width:29.28571428571429%"></i><strong>492 ns</strong></div><div class="timing"><span>p99</span><i aria-hidden="true" style="width:60.535714285714285%"></i><strong>1,017 ns</strong></div><div class="timing"><span>p99.9</span><i aria-hidden="true" style="width:100%"></i><strong>1,680 ns</strong></div></div>
+  <p>Single-message timings on a Core Ultra 7 265H, with the input already in memory.</p></figure>
+  <div class="case-body">
+    <section><h2>Problem</h2><p>Can a per-symbol price ladder stay fast on recorded exchange traffic while remaining exact at every touched price level? I used full TotalView-ITCH files to test both properties on the same stream.</p></section><section><h2>Implementation</h2><p>Flat price ladders keep updates on the fast path. Exact overflow retains out-of-range prices. Each ladder places and recenters itself using only messages it has already processed. A reference implementation independently checks each touched level and compares full books at checkpoints.</p></section><section><h2>Results</h2><p>The January 30, 2019 file spans 368.4 million messages and 8,695 books with zero reference mismatches. The causal configuration reached 10.36 million messages per second on one P-core, the median of five runs with file reads outside the timed loop. A second NASDAQ sample day also showed zero mismatches.</p></section>
+  </div>
+  <section class="replay-demo" data-replay aria-labelledby="demo-title">
+  <h2 id="demo-title">Step through an order book</h2>
+  <p>A six-event sample shows how individual orders change the best bid, best ask, and available shares.</p>
+  <div data-replay-controls hidden>
+    <div class="replay-actions">
+      <button class="button secondary" type="button" data-replay-prev>Previous event</button>
+      <button class="button primary" type="button" data-replay-next>Next event</button>
+      <button class="button secondary" type="button" data-replay-reset>Reset</button>
+    </div>
+    <p data-replay-status role="status" aria-atomic="true"></p>
+    <figure class="depth-chart" data-replay-depth aria-hidden="true">
+      <figcaption><span>Bid shares</span><span>Price</span><span>Ask shares</span></figcaption>
+      <div data-replay-ladder></div>
+      <p>Depth scale � 0-300 shares per price level</p>
+    </figure>
+    <div class="replay-books">
+      <table><caption>Bids</caption><thead><tr><th scope="col">Price</th><th scope="col">Shares</th></tr></thead><tbody data-replay-bids></tbody></table>
+      <table><caption>Asks</caption><thead><tr><th scope="col">Price</th><th scope="col">Shares</th></tr></thead><tbody data-replay-asks></tbody></table>
+    </div>
+  </div>
+  <noscript><p>Enable JavaScript to step through the sample.</p></noscript>
+</section>
+</main>
+<footer class="footer"><div class="wrap footer-inner">
+    <span>Ronak Mahajan</span>
+    <div class="footer-links"><a href="https://www.linkedin.com/in/ronak-mahajan/">LinkedIn</a><a href="https://github.com/Ronak-Mahajan">GitHub</a></div></div></footer>
+</body>
+</html>

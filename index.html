@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Engineering portfolio of Ronak Mahajan. Aether Engine, quantitative research, C++ systems and machine learning.">
+  <meta name="theme-color" content="#fafaf7">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ronak Mahajan | Engineering Portfolio">
+  <meta property="og:description" content="Engineering portfolio of Ronak Mahajan. Aether Engine, quantitative research, C++ systems and machine learning.">
+  <meta property="og:url" content="https://ronak-mahajan.github.io/">
+  <meta property="og:image" content="https://ronak-mahajan.github.io/media/aether.jpg">
+  <link rel="canonical" href="https://ronak-mahajan.github.io/">
+  <link rel="icon" href="./media/favicon.png">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="preload" as="image" href="./media/aether.webp" media="(min-width: 651px)"><link rel="preload" as="image" href="./media/aether-compact.webp" media="(max-width: 650px)">
+  <script defer src="./site.js"></script>
+  <title>Ronak Mahajan | Engineering Portfolio</title>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap nav">
+    <a class="mark" href="./index.html" aria-label="Ronak Mahajan, home"><span class="brand">Ronak Mahajan</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#work">Work</a>
+      <a href="#aether">Aether</a>
+      <a href="#about">About</a>
+    </nav>
+    <a class="nav-github" href="https://github.com/Ronak-Mahajan">GitHub</a>
+  </div>
+</header>
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-inner">
+      <div class="intro"><h1 id="hero-title">Ronak Mahajan</h1>
+        <p>I study computer science and mathematics at Vanderbilt. I built an order book that replays a full NASDAQ trading day. Lately I've been working on a different kind of precision problem in <a href="#aether">Aether Engine</a>.</p>
+        <a class="text-link" href="#work">Selected projects</a>
+      </div>
+      <figure class="hero-art"><picture><source srcset="./media/aether-compact.webp" media="(max-width: 650px)"><img src="./media/aether.webp" width="1280" height="720" alt="Aether render of a spinning black hole with a bright, asymmetric accretion disk" fetchpriority="high"></picture><figcaption><a href="./aether.html">Aether Engine</a> � Kerr black hole, viewed at 80�</figcaption></figure>
+    </div>
+  </section>
+  <section class="aether wrap" id="aether" aria-labelledby="aether-title">
+  <div class="section-heading aether-heading">
+    <div><h2 id="aether-title">Aether Engine</h2></div>
+  </div>
+  <p class="section-lede">A true-scale universe simulator built in Rust. Fly from a planetary surface to deep space through a catalog of 1,940,312 measured stars, with deterministic generation filling in beyond the catalog.</p>
+  <div class="instrument" data-instrument>
+    <div class="instrument-controls" data-tabs hidden aria-label="Explore Aether Engine architecture">
+      <button id="tab-precision" aria-controls="panel-precision" type="button" data-view="precision">Spatial precision</button><button id="tab-catalog" aria-controls="panel-catalog" type="button" data-view="catalog">Catalog streaming</button><button id="tab-graphics" aria-controls="panel-graphics" type="button" data-view="graphics">GPU rendering</button>
+    </div>
+
+    <section class="instrument-panel" id="panel-precision" data-panel="precision" aria-labelledby="heading-precision">
+      <div class="instrument-copy">
+        <h3 id="heading-precision">Precision starts with the camera.</h3>
+        <p>128-bit fixed-point coordinates store positions at about one micrometer of resolution across a 30-gigaparsec range. The renderer works in camera-relative coordinates to preserve local detail on the GPU.</p>
+      </div>
+    </section>
+    <section class="instrument-panel" id="panel-catalog" data-panel="catalog" aria-labelledby="heading-catalog">
+      <div class="instrument-copy">
+        <h3 id="heading-catalog">Read the stars in layers.</h3>
+        <p>The catalog pipeline compiles astronomical records into a memory-mapped octree. Magnitude-sorted levels of detail bring the brightest stars into view first as traversal works through visible regions.</p>
+      </div>
+    </section>
+    <section class="instrument-panel" id="panel-graphics" data-panel="graphics" aria-labelledby="heading-graphics">
+      <div class="instrument-copy">
+        <h3 id="heading-graphics">Keep depth across orders of magnitude.</h3>
+        <p>The wgpu renderer uses a reversed-Z floating-point depth buffer with an infinite far plane. WGSL shaders handle scene rendering in linear HDR before tone mapping into the display.</p>
+      </div>
+    </section>
+  </div>
+  <a class="text-link" href="./aether.html#precision-lab">Try the coordinate precision experiment</a>
+</section>
+  <section class="wrap replay-feature" aria-labelledby="replay-title"><div>
+    <h2 id="replay-title">A day on NASDAQ</h2>
+    <p>On January 30, 2019, NASDAQ recorded 368,366,634 messages. My C++ engine replayed them across 8,695 order books and matched an independent reference on every check.</p>
+    <a class="text-link" href="./projects/hft-lob.html#demo-title">Try the order book replay</a></div><figure class="latency"><figcaption>Replay latency per message</figcaption>
+  <div class="bars"><div class="timing"><span>p50</span><i aria-hidden="true" style="width:10.595238095238095%"></i><strong>178 ns</strong></div><div class="timing"><span>p90</span><i aria-hidden="true" style="width:29.28571428571429%"></i><strong>492 ns</strong></div><div class="timing"><span>p99</span><i aria-hidden="true" style="width:60.535714285714285%"></i><strong>1,017 ns</strong></div><div class="timing"><span>p99.9</span><i aria-hidden="true" style="width:100%"></i><strong>1,680 ns</strong></div></div>
+  <p>Single-message timings on a Core Ultra 7 265H, with the input already in memory.</p></figure></section>
+  <section class="work" id="work" aria-labelledby="work-title">
+    <div class="wrap">
+      <div class="section-heading work-heading"><div><h2 id="work-title">Selected work</h2></div>
+        <div class="filters" data-filters hidden role="group" aria-label="Filter projects"><button type="button" aria-pressed="true" data-filter="All work">All work</button><button type="button" aria-pressed="false" data-filter="Systems">Systems</button><button type="button" aria-pressed="false" data-filter="Quant research">Quant research</button><button type="button" aria-pressed="false" data-filter="Data &amp; ML">Data &amp; ML</button></div>
+      </div>
+      <p class="visually-hidden" data-filter-status role="status"></p>
+      <div class="projects"><article class="project" id="neural-options-lab" data-category="Quant research">
+  <a class="project-link" href="./projects/neural-options-lab.html">
+    <div class="project-copy">
+      <h3>Neural Options Lab</h3>
+      <p class="project-summary">A neural pricer for arithmetic Asian options, benchmarked against 200,000-path Monte Carlo.</p>
+      <div class="benchmark"><strong>1.33 bp</strong><span>price RMSE / 600 held-out contracts</span></div>
+    </div>
+  </a>
+</article><article class="project" id="hft-lob" data-category="Systems">
+  <a class="project-link" href="./projects/hft-lob.html">
+    <div class="project-copy">
+      <h3>NASDAQ Limit Order Book</h3>
+      <p class="project-summary">An allocation-free hot path for replaying a full day of NASDAQ order flow, checked against an independent model.</p>
+      <div class="benchmark"><strong>368.4M</strong><span>messages / one recorded session</span></div>
+    </div>
+  </a>
+</article><article class="project" id="raft-exchange" data-category="Systems">
+  <a class="project-link" href="./projects/raft-exchange.html">
+    <div class="project-copy">
+      <h3>Raft Exchange</h3>
+      <p class="project-summary">A Raft consensus core replicates a price-time-priority matching engine under crashes, partitions, and packet loss.</p>
+      <div class="benchmark"><strong>24 / 24</strong><span>hand-written defects caught in mutation tests</span></div>
+    </div>
+  </a>
+</article><article class="project" id="crypto-microstructure" data-category="Quant research">
+  <a class="project-link" href="./projects/crypto-microstructure.html">
+    <div class="project-copy">
+      <h3>Crypto Microstructure</h3>
+      <p class="project-summary">A Coinbase BTC-USD replay finds a detectable one-second signal that falls short of the modeled trading costs.</p>
+      <div class="benchmark"><strong>0.0081</strong><span>out-of-sample R� / one-second horizon</span></div>
+    </div>
+  </a>
+</article><article class="project" id="hft-market-maker" data-category="Quant research">
+  <a class="project-link" href="./projects/hft-market-maker.html">
+    <div class="project-copy">
+      <h3>Inventory-Aware Market Making</h3>
+      <p class="project-summary">A paired study separates the effects of wider quotes and inventory skew across 500 synthetic market paths.</p>
+      <div class="benchmark"><strong>-17%</strong><span>inventory risk / fixed-spread comparison</span></div>
+    </div>
+  </a>
+</article><article class="project" id="prediction-markets-lab" data-category="Quant research">
+  <a class="project-link" href="./projects/prediction-markets-lab.html">
+    <div class="project-copy">
+      <h3>Prediction Markets Lab</h3>
+      <p class="project-summary">An append-only archive of four venues supports replayable tests of inconsistent prices and fee-adjusted opportunities.</p>
+      <div class="benchmark"><strong>4 venues</strong><span>Kalshi / Polymarket / PredictIt / Manifold</span></div>
+    </div>
+  </a>
+</article><article class="project" id="archival-ml" data-category="Data &amp; ML">
+  <a class="project-link" href="./projects/archival-ml.html">
+    <div class="project-copy">
+      <h3>Archival Vision &amp; Record Linkage</h3>
+      <p class="project-summary">Vision and NLP software for Vanderbilt's Slave Societies Digital Archive, from bound registers to searchable records.</p>
+      <div class="benchmark"><strong>~750,000</strong><span>images in the archive corpus</span></div>
+    </div>
+  </a>
+</article><article class="project" id="climate-harbor" data-category="Data &amp; ML">
+  <a class="project-link" href="./projects/climate-harbor.html">
+    <div class="project-copy">
+      <h3>Climate Harbor</h3>
+      <p class="project-summary">A multilingual climate platform for exploring weather layers, live air quality, UV and emissions.</p>
+      <div class="benchmark"><strong>35 countries</strong><span>reported reach of the platform</span></div>
+    </div>
+  </a>
+</article></div>
+    </div>
+  </section>
+  <section class="about wrap" id="about" aria-labelledby="about-title">
+    <div><h2 id="about-title">From Amritsar to Nashville</h2></div>
+    <div class="about-copy"><p>I'm Ronak, a Vanderbilt student studying computer science and mathematics and a Cornelius Vanderbilt Scholar. I'm drawn to work where I can make a model explicit, build the whole system around it, and measure where it breaks.</p><p>That has taken me from building a climate platform for readers in India to replaying exchange traffic and writing software for Vanderbilt's Slave Societies Digital Archive. Aether Engine is where I'm bringing the same approach to graphics and astronomy.</p></div>
+  </section>
+</main>
+<footer class="footer"><div class="wrap footer-inner">
+    <span>Ronak Mahajan</span>
+    <div class="footer-links"><a href="https://www.linkedin.com/in/ronak-mahajan/">LinkedIn</a><a href="https://github.com/Ronak-Mahajan">GitHub</a></div></div></footer>
+</body>
+</html>

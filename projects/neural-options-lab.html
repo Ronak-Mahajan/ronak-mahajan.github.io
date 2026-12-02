@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A neural pricer for arithmetic Asian options, benchmarked against 200,000-path Monte Carlo.">
+  <meta name="theme-color" content="#fafaf7">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Neural Options Lab | Ronak Mahajan">
+  <meta property="og:description" content="A neural pricer for arithmetic Asian options, benchmarked against 200,000-path Monte Carlo.">
+  <meta property="og:url" content="https://ronak-mahajan.github.io/projects/neural-options-lab.html">
+  <meta property="og:image" content="https://ronak-mahajan.github.io/media/aether.jpg">
+  <link rel="canonical" href="https://ronak-mahajan.github.io/projects/neural-options-lab.html">
+  <link rel="icon" href="../media/favicon.png">
+  <link rel="stylesheet" href="../style.css">
+
+  <script defer src="../site.js"></script>
+  <title>Neural Options Lab | Ronak Mahajan</title>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap nav">
+    <a class="mark" href="../index.html" aria-label="Ronak Mahajan, home"><span class="brand">Ronak Mahajan</span></a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#aether">Aether</a>
+      <a href="../index.html#about">About</a>
+    </nav>
+    <a class="nav-github" href="https://github.com/Ronak-Mahajan">GitHub</a>
+  </div>
+</header>
+<main class="wrap case" id="main">
+  <a href="../index.html#neural-options-lab" class="back text-link">All projects</a>
+  <p class="byline"> Quant research <span class="case-slash">/</span> PyTorch / FastAPI</p>
+  <h1>Neural Options Lab</h1>
+  <p class="section-lede">A neural pricer for arithmetic Asian options, benchmarked against 200,000-path Monte Carlo.</p>
+  <div class="actions">
+    <a class="button primary" href="https://github.com/Ronak-Mahajan/neural-options-lab">Source on GitHub</a>
+    <a class="button secondary" href="https://neural-options-lab.onrender.com">Launch demo</a>
+
+  </div>
+  <div class="case-metric"><strong>1.33 bp</strong><span class="mono">price RMSE / 600 held-out contracts</span></div>
+  <figure class="dashboard"><a href="../media/neural-options.png" aria-label="Open full-size Neural Options Lab screenshot"><img src="../media/neural-options.png" width="3200" height="1880" alt="Dashboard from the Neural Options Lab repository"></a><figcaption>Neural Options Lab � Dashboard</figcaption></figure>
+  <div class="case-body">
+    <section><h2>Problem</h2><p>Monte Carlo gives a flexible reference for path-dependent options, but repeated pricing makes it expensive inside calibration. I trained a neural surrogate to approximate the reference across a specified contract and parameter range.</p></section><section><h2>Implementation</h2><p>The reference uses a geometric-Asian control variate and antithetic sampling. The wider lab serves a rough Bergomi model for short-dated options, a deep hedging policy, and interactive pricing experiments through a FastAPI dashboard.</p></section><section><h2>Results</h2><p>The arithmetic-Asian ensemble reached 1.33 basis points of strike RMSE on 600 held-out contracts. In the documented single-threaded run, pricing took about 3.2 ms versus 529 ms for the Monte Carlo reference. The error applies to the held-out region and the timing depends on the test machine. Within parts of that region, Curran's classical approximation was more accurate.</p></section>
+  </div>
+
+</main>
+<footer class="footer"><div class="wrap footer-inner">
+    <span>Ronak Mahajan</span>
+    <div class="footer-links"><a href="https://www.linkedin.com/in/ronak-mahajan/">LinkedIn</a><a href="https://github.com/Ronak-Mahajan">GitHub</a></div></div></footer>
+</body>
+</html>

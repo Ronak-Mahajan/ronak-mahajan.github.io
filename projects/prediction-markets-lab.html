@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An append-only archive of four venues supports replayable tests of inconsistent prices and fee-adjusted opportunities.">
+  <meta name="theme-color" content="#fafaf7">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Prediction Markets Lab | Ronak Mahajan">
+  <meta property="og:description" content="An append-only archive of four venues supports replayable tests of inconsistent prices and fee-adjusted opportunities.">
+  <meta property="og:url" content="https://ronak-mahajan.github.io/projects/prediction-markets-lab.html">
+  <meta property="og:image" content="https://ronak-mahajan.github.io/media/aether.jpg">
+  <link rel="canonical" href="https://ronak-mahajan.github.io/projects/prediction-markets-lab.html">
+  <link rel="icon" href="../media/favicon.png">
+  <link rel="stylesheet" href="../style.css">
+
+  <script defer src="../site.js"></script>
+  <title>Prediction Markets Lab | Ronak Mahajan</title>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap nav">
+    <a class="mark" href="../index.html" aria-label="Ronak Mahajan, home"><span class="brand">Ronak Mahajan</span></a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#aether">Aether</a>
+      <a href="../index.html#about">About</a>
+    </nav>
+    <a class="nav-github" href="https://github.com/Ronak-Mahajan">GitHub</a>
+  </div>
+</header>
+<main class="wrap case" id="main">
+  <a href="../index.html#prediction-markets-lab" class="back text-link">All projects</a>
+  <p class="byline"> Quant research <span class="case-slash">/</span> Python / GitHub Actions</p>
+  <h1>Prediction Markets Lab</h1>
+  <p class="section-lede">An append-only archive of four venues supports replayable tests of inconsistent prices and fee-adjusted opportunities.</p>
+  <div class="actions">
+    <a class="button primary" href="https://github.com/Ronak-Mahajan/prediction-markets-lab">Source on GitHub</a>
+
+
+  </div>
+  <div class="case-metric"><strong>4 venues</strong><span class="mono">Kalshi / Polymarket / PredictIt / Manifold</span></div>
+
+  <div class="case-body">
+    <section><h2>Problem</h2><p>Prediction-market contract ladders can fail basic consistency checks. The practical question is how many violations remain after venue fees and after repeated observations are deduplicated.</p></section><section><h2>Implementation</h2><p>Scheduled jobs ingest public feeds into an append-only snapshot archive. A replay pipeline screens adjacent contracts and distinguishes quote observations from distinct strike pairs.</p></section><section><h2>Results</h2><p>Over the initial 163 snapshots and about 1.8 million adjacent Kalshi ladder pairs, 462 observations failed monotonicity. Eleven observations across six strike pairs cleared the modeled fee hurdle. These are replay observations and do not establish executable returns.</p></section>
+  </div>
+
+</main>
+<footer class="footer"><div class="wrap footer-inner">
+    <span>Ronak Mahajan</span>
+    <div class="footer-links"><a href="https://www.linkedin.com/in/ronak-mahajan/">LinkedIn</a><a href="https://github.com/Ronak-Mahajan">GitHub</a></div></div></footer>
+</body>
+</html>
