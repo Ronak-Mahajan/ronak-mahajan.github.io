@@ -43,7 +43,7 @@
   <div class="case-metric"><strong>24 / 24</strong><span class="mono">hand-written defects caught in mutation tests</span></div>
 
   <div class="case-body">
-    <section><h2>Problem</h2><p>An exchange needs replicas to agree on the order of events. A duplicate fill or an order that disappears after failover breaks that requirement in a way that throughput benchmarks would miss.</p></section><section><h2>Implementation</h2><p>The consensus core is a pure state machine driven by virtual time. A seeded network simulator replays delays, drops, duplicates, partitions and crashes. Replicas compare the matching engine's observable state at each applied log position.</p></section><section><h2>Results</h2><p>Named assertions caught all 24 hand-written protocol defects in the repository's mutation gate. The cluster runs in deterministic simulation. A networked deployment is future work.</p></section>
+    <section><h2>Problem</h2><p>An exchange needs replicas to agree on the order of events. A duplicate fill or an order that disappears after failover breaks that requirement in a way that throughput benchmarks would miss.</p></section><section><h2>Implementation</h2><p>The consensus core is a pure state machine driven by virtual time. A seeded network simulator replays delays, drops, duplicates, partitions and crashes. Replicas compare the matching engine’s observable state at each applied log position.</p></section><section><h2>Results</h2><p>Named assertions caught all 24 hand-written protocol defects in the repository’s mutation gate. The cluster runs in deterministic simulation. A networked deployment is future work.</p></section>
   </div>
 
 </main>

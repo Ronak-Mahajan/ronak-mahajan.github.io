@@ -149,4 +149,3 @@ if (replay) {
   replay.querySelector("[data-replay-controls]").hidden = false;
   draw();
 }
-
