@@ -41,6 +41,7 @@
 
   </div>
   <div class="case-metric"><strong>1.33 bp</strong><span class="mono">price RMSE / 600 held-out contracts</span></div>
+  <div id="project-lab"></div><script defer src="../option-lab.js"></script>
   <figure class="dashboard"><a href="../media/neural-options.png" aria-label="Open full-size Neural Options Lab screenshot"><img src="../media/neural-options.png" width="3200" height="1880" alt="Dashboard from the Neural Options Lab repository"></a><figcaption>Neural Options Lab · Dashboard</figcaption></figure>
   <div class="case-body">
     <section><h2>Problem</h2><p>Monte Carlo gives a flexible reference for path-dependent options, but repeated pricing makes it expensive inside calibration. I trained a neural surrogate to approximate the reference across a specified contract and parameter range.</p></section><section><h2>Implementation</h2><p>The reference uses a geometric-Asian control variate and antithetic sampling. The wider lab serves a rough Bergomi model for short-dated options, a deep hedging policy, and interactive pricing experiments through a FastAPI dashboard.</p></section><section><h2>Results</h2><p>The arithmetic-Asian ensemble reached 1.33 basis points of strike RMSE on 600 held-out contracts. In the documented single-threaded run, pricing took about 3.2 ms versus 529 ms for the Monte Carlo reference. The error applies to the held-out region and the timing depends on the test machine. Within parts of that region, Curran’s classical approximation was more accurate.</p></section>

@@ -41,6 +41,7 @@
 
   </div>
   <div class="case-metric"><strong>−17%</strong><span class="mono">inventory risk / fixed-spread comparison</span></div>
+  <div id="project-lab"></div><script defer src="../systems-labs.js"></script>
 
   <div class="case-body">
     <section><h2>Problem</h2><p>Avellaneda–Stoikov changes both the spread and the center of the quotes. A direct comparison against a symmetric market maker cannot tell you which change lowers inventory risk.</p></section><section><h2>Implementation</h2><p>Four strategy arms share each simulated market path and its synthetic Poisson order flow. Comparing fixed quotes, matched spread, skew only, and the full model isolates the two sources of risk reduction.</p></section><section><h2>Results</h2><p>Inventory risk fell 17% and maximum drawdown fell 14% against fixed spreads, alongside 36% fewer fills. Wider quotes explained roughly 12.1 percentage points of the risk reduction and inventory skew explained 4.9. The P&amp;L difference was statistically inconclusive.</p></section>

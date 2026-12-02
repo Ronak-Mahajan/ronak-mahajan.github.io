@@ -199,3 +199,23 @@ figcaption { color: var(--mute); font-size: .84rem; margin-top: .53rem; }
   .point-rail .point-b{transition:left .22s ease}
   .depth-row i{transition:width .18s ease}
 }
+
+#project-lab{margin-block:2.5rem}
+#project-lab:empty{display:none}
+#project-lab input[type=range]{display:block;width:100%;accent-color:#315f4a;margin:.8rem 0}
+#project-lab button,#project-lab select{max-width:100%;font:inherit}
+#project-lab :focus-visible{outline:3px solid #426653;outline-offset:3px}
+.fixing-chart{margin:1.1rem 0}.fixing-bars{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.7rem;text-align:center}
+.bar-pair{height:8rem;display:flex;gap:3px;align-items:end;justify-content:center;border-bottom:1px solid var(--rule)}
+.bar-pair i{width:30%;background:#315f4a}.bar-pair i+i{background:#975536}
+.fixing-bars small{font-variant-numeric:tabular-nums}.fixing-chart figcaption{margin-bottom:1rem}
+
+.market-control label{display:block;font-weight:600;margin:.8rem 0 .35rem}
+.market-control select{padding:.55rem}
+.market-bar{display:grid;grid-template-columns:minmax(6rem,1fr) 2fr auto;align-items:center;gap:.6rem;margin:.5rem 0}
+.market-rail{width:100%;accent-color:#38674b}
+.market-quotes{width:100%;max-width:38rem;border-collapse:collapse;margin:1rem 0}
+.market-quotes caption,.market-quotes th{text-align:left}
+.market-quotes :is(td,th){padding:.45rem;border-bottom:1px solid var(--rule)}
+.market-quotes td{text-align:right;font-variant-numeric:tabular-nums}
+.market-lab p,.replay-demo output{margin-block:.7rem}

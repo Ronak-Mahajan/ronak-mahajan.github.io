@@ -41,6 +41,7 @@
 
   </div>
   <div class="case-metric"><strong>4 venues</strong><span class="mono">Kalshi / Polymarket / PredictIt / Manifold</span></div>
+  <div id="project-lab"></div><script defer src="../market-labs.js"></script>
 
   <div class="case-body">
     <section><h2>Problem</h2><p>Prediction-market contract ladders can fail basic consistency checks. The practical question is how many violations remain after venue fees and after repeated observations are deduplicated.</p></section><section><h2>Implementation</h2><p>Scheduled jobs ingest public feeds into an append-only snapshot archive. A replay pipeline screens adjacent contracts and distinguishes quote observations from distinct strike pairs.</p></section><section><h2>Results</h2><p>Over the initial 163 snapshots and about 1.8 million adjacent Kalshi ladder pairs, 462 observations failed monotonicity. Eleven observations across six strike pairs cleared the modeled fee hurdle. These are replay observations and do not establish executable returns.</p></section>

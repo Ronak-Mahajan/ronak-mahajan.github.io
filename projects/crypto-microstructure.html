@@ -41,6 +41,7 @@
 
   </div>
   <div class="case-metric"><strong>0.0081</strong><span class="mono">out-of-sample R² / one-second horizon</span></div>
+  <div id="project-lab"></div><script defer src="../market-labs.js"></script>
 
   <div class="case-body">
     <section><h2>Problem</h2><p>Does multi-level order-flow imbalance forecast short-horizon returns, and is the measured move large enough to cover the costs of taking liquidity?</p></section><section><h2>Implementation</h2><p>The harness rebuilds the L2 book from 43.7 million messages on one Coinbase BTC-USD day. Four purged walk-forward folds produce the out-of-sample series, with uncertainty assessed by block bootstrap.</p></section><section><h2>Results</h2><p>The one-second out-of-sample R² was 0.0081. From 30 seconds onward the confidence intervals straddled zero. The largest realized mid-price edge in the top prediction decile was 0.26 basis points, below the study’s roughly 7 basis-point taking hurdle. The evidence covers one pair on one venue-day.</p></section>
