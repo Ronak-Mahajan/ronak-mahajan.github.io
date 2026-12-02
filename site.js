@@ -102,7 +102,7 @@ if (replay) {
     { side: "bid", cents: 10002, delta: 150, label: "Add a better bid for 150 shares at $100.02." },
     { side: "ask", cents: 10004, delta: -80, label: "A buy executes against 80 shares at $100.04." },
     { side: "bid", cents: 10002, delta: -150, label: "Cancel the bid at $100.02. The best bid falls back to $100.00." },
-    { side: "ask", cents: 10003, delta: 100, label: "Add an ask at $100.03. The spread narrows to $0.03." },
+    { side: "ask", cents: 10003, delta: 100, label: "Add an ask at $100.03." },
   ];
   const prev = replay.querySelector("[data-replay-prev]");
   const next = replay.querySelector("[data-replay-next]");
