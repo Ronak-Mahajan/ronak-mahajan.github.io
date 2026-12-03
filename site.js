@@ -109,6 +109,7 @@ if (replay) {
   const reset = replay.querySelector("[data-replay-reset]");
   const status = replay.querySelector("[data-replay-status]");
   const ladder = replay.querySelector("[data-replay-ladder]");
+  const timeline = replay.querySelector("[data-replay-step]");
   const price = (cents) => "$" + (cents / 100).toFixed(2);
   let step = 0;
 
@@ -136,6 +137,13 @@ if (replay) {
         : '<tr><td colspan="2">No orders</td></tr>';
     }
     const spread = bids.length && asks.length ? " Spread " + price(asks[0][0] - bids[0][0]) + "." : "";
+    if (timeline) {
+      timeline.value = step;
+      timeline.setAttribute("aria-valuetext", step ? "Event " + step + " of " + events.length : "Empty book");
+      replay.querySelector("[data-best-bid]").textContent = bids.length ? price(bids[0][0]) : "None";
+      replay.querySelector("[data-best-ask]").textContent = asks.length ? price(asks[0][0]) : "None";
+      replay.querySelector("[data-book-spread]").textContent = spread ? price(asks[0][0] - bids[0][0]) : "None";
+    }
     status.textContent = step
       ? "Event " + step + " of " + events.length + ". " + events[step - 1].label + spread
       : "Empty book. Advance to the first event.";
@@ -146,6 +154,7 @@ if (replay) {
   prev.addEventListener("click", () => { if (step > 0) { step--; draw(); } });
   next.addEventListener("click", () => { if (step < events.length) { step++; draw(); } });
   reset.addEventListener("click", () => { step = 0; draw(); });
+  timeline?.addEventListener("input", () => { step = Number(timeline.value); draw(); });
   replay.querySelector("[data-replay-controls]").hidden = false;
   draw();
 }

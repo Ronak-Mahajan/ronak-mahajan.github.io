@@ -12,9 +12,9 @@
   <meta property="og:image" content="https://ronak-mahajan.github.io/media/aether.jpg">
   <link rel="canonical" href="https://ronak-mahajan.github.io/aether.html">
   <link rel="icon" href="./media/favicon.png">
-  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./style.css?v=exhibits-2">
 
-  <script defer src="./site.js"></script>
+  <script defer src="./site.js?v=exhibits-2"></script>
   <title>Aether Engine | Ronak Mahajan</title>
 </head>
 <body>
@@ -40,7 +40,7 @@
     <div><h2>Can the GPU see one meter?</h2>
     <p>Place two points one meter apart along an axis. As their distance from the origin grows, a 32-bit float eventually rounds both positions to the same number. Subtracting the camera position first preserves their local separation.</p>
     <label for="distance" hidden data-distance-label>Distance from origin</label>
-    <select id="distance" data-distance hidden><option value="1000">1 kilometer</option><option value="1000000">1,000 kilometers</option><option value="1000000000" selected>1 million kilometers</option><option value="150000000000">150 million kilometers</option></select></div>
+    <select id="distance" data-distance hidden><option value="1000">1 kilometer</option><option value="1000000">1,000 kilometers</option><option value="16777215">16,777,215 meters</option><option value="16777216">16,777,216 meters</option><option value="1000000000" selected>1 million kilometers</option><option value="150000000000">150 million kilometers</option></select></div>
     <div class="precision-output" aria-live="polite"><div><span>World coordinates · f32</span><strong data-world>0 m</strong></div><div><span>Camera-relative · f32</span><strong data-relative>1 m</strong></div><p data-spacing>At 1 million kilometers, adjacent 32-bit positions are 64 meters apart.</p></div>
     <figure class="precision-figure" data-precision-figure hidden>
       <figcaption>Where the two points land after rounding</figcaption>
@@ -48,8 +48,9 @@
       <div class="precision-track" aria-hidden="true"><span>Camera-relative</span><div class="point-rail"><i class="point-a"></i><i class="point-b"></i></div></div>
       <div class="precision-track" aria-hidden="true"><span></span><div class="point-axis"><span>0 m</span><span>1 m</span></div></div>
       <label for="distance-scrub">Scrub distance from the origin</label>
-      <input id="distance-scrub" data-distance-scrub type="range" min="0" max="3" step="1" value="2" aria-valuetext="1 million kilometers">
-      <div class="scrub-labels" aria-hidden="true"><span>1 km</span><span>1,000 km</span><span>1M km</span><span>150M km</span></div>
+      <input id="distance-scrub" data-distance-scrub type="range" min="0" max="5" step="1" value="4" aria-valuetext="1 million kilometers">
+      <div class="scrub-labels" aria-hidden="true"><span>1 km</span><span>150M km</span></div>
+      <p class="precision-threshold">Try the two stops near 16,777 km. Moving the origin from 16,777,215 m to 16,777,216 m doubles the spacing between floats. The second point then rounds onto the first.</p>
     </figure>
   </section>
   <div class="case-body">

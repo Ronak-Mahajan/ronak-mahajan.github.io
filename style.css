@@ -219,3 +219,12 @@ figcaption { color: var(--mute); font-size: .84rem; margin-top: .53rem; }
 .market-quotes :is(td,th){padding:.45rem;border-bottom:1px solid var(--rule)}
 .market-quotes td{text-align:right;font-variant-numeric:tabular-nums}
 .market-lab p,.replay-demo output{margin-block:.7rem}
+
+.project-demo-link{display:inline-block;margin:0 0 1rem}
+#project-lab,.precision-lab,#demo-title{scroll-margin-top:1rem}
+.precision-threshold{margin:.9rem 0 0;font-size:.9rem;color:#d5e3d9}
+#replay-step{display:block;width:100%;accent-color:#315f4a;margin:.6rem 0 1rem}
+.book-top{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}
+.book-top div{border-top:1px solid var(--rule);padding-top:.45rem}
+.book-top dt{font-size:.84rem;color:var(--mute)}
+.book-top dd{margin:0;font-variant-numeric:tabular-nums;font-weight:650}
