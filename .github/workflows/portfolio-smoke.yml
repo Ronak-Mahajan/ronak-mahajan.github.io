@@ -1,0 +1,80 @@
+name: Portfolio smoke checks
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 13 * * *'
+permissions: {}
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Verify production pages and security policy
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from urllib.parse import urljoin, urlsplit
+          from urllib.request import urlopen
+          from concurrent.futures import ThreadPoolExecutor
+
+          ROOT = "https://ronak-mahajan.github.io/"
+          HOST = urlsplit(ROOT).netloc
+          ROUTES = ("", "aether.html", *(f"projects/{name}.html" for name in (
+              "archival-ml", "climate-harbor", "crypto-microstructure", "hft-lob",
+              "hft-market-maker", "neural-options-lab", "prediction-markets-lab", "raft-exchange",
+          )))
+
+          class Page(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.policy = ""
+                  self.scripts = []
+                  self.ids = set()
+              def handle_starttag(self, tag, attrs):
+                  values = dict(attrs)
+                  assert all(not name.startswith("on") for name in values), "inline event handler"
+                  if tag == "meta" and values.get("http-equiv", "").lower() == "content-security-policy":
+                      self.policy = values["content"]
+                  if tag == "script":
+                      self.scripts.append(values.get("src"))
+                  if "id" in values:
+                      self.ids.add(values["id"])
+
+          def verify(route):
+              url = urljoin(ROOT, route)
+              with urlopen(url, timeout=15) as response:
+                  assert urlsplit(response.url).scheme == "https"
+                  assert urlsplit(response.url).netloc == HOST
+                  assert response.headers.get_content_type() == "text/html"
+                  page = Page()
+                  page.feed(response.read().decode("utf-8"))
+              policy = {part.strip().split()[0]: part.strip().split()[1:]
+                        for part in page.policy.split(";") if part.strip()}
+              for directive, values in {
+                  "default-src": ["'none'"], "script-src": ["'self'"],
+                  "object-src": ["'none'"], "base-uri": ["'none'"],
+                  "form-action": ["'none'"],
+                  "connect-src": ["https://air-quality-api.open-meteo.com"],
+              }.items():
+                  assert policy.get(directive) == values, (route, directive)
+              assert page.scripts, route
+              for src in page.scripts:
+                  assert src, (route, "inline script")
+                  asset = urljoin(url, src)
+                  assert urlsplit(asset).scheme == "https" and urlsplit(asset).netloc == HOST
+                  with urlopen(asset, timeout=15) as response:
+                      assert urlsplit(response.url).netloc == HOST
+                      assert response.headers.get_content_type() in ("text/javascript", "application/javascript")
+              target = "demo-title" if route.endswith("/hft-lob.html") else "project-lab"
+              if route.startswith("projects/"):
+                  assert target in page.ids, route
+              if route == "aether.html":
+                  assert "distance-scrub" in page.ids
+              print(f"Verified {url}")
+
+          with ThreadPoolExecutor(max_workers=4) as pool:
+              list(pool.map(verify, ROUTES))
+          with urlopen("http://ronak-mahajan.github.io/", timeout=15) as response:
+              assert response.url == ROOT, "HTTP request did not upgrade to the canonical HTTPS URL"
+          PY
