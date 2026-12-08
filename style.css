@@ -55,8 +55,11 @@ button, select { font: inherit; }
 .intro p { max-width: 50ch; margin: 0 0 1.1rem; }
 .intro-lead { max-width: 42ch; margin-top: 1.3rem; font: clamp(1.5rem, 2.7vw, 2.4rem)/1.25 var(--serif); letter-spacing: -.025em; text-wrap: balance; }
 .text-link { font-weight: 550; text-underline-offset: .32em; }
-.hero-art img, .aether-case-art img { display: block; width: 100%; height: auto; }
-.hero-art picture { display: block; }
+.aether-case-art img { display: block; width: 100%; height: auto; }
+.hero-art video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; }
+.hero-art details { margin-top: .3rem; }
+.hero-art summary { cursor: pointer; }
+.hero-art details p { margin-top: .5rem; text-align: start; }
 figcaption { color: var(--mute); font-size: .84rem; margin-top: .53rem; }
 .hero-art figcaption, .aether-case-art figcaption { text-align: end; }
 
@@ -145,7 +148,6 @@ figcaption { color: var(--mute); font-size: .84rem; margin-top: .53rem; }
   .hero h1 { max-width: none; font-size: clamp(3.45rem, 10.5vw, 4.7rem); }
   .intro-head { grid-column: auto; }
   .intro p { margin: 0 0 .8rem; }
-  .hero-art img { height: auto; aspect-ratio: 1.85; object-fit: cover; }
   .aether { grid-template: "heading" "description" "instrument" "action" / 1fr; }
   .aether > .text-link { margin-top: 1.15rem; }
   .replay-feature, .about { row-gap: 1.4rem; }

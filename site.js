@@ -158,3 +158,9 @@ if (replay) {
   replay.querySelector("[data-replay-controls]").hidden = false;
   draw();
 }
+
+// The home page video starts by itself unless the visitor prefers less motion or less data.
+const heroLoop = document.querySelector("[data-hero-loop]");
+if (heroLoop && !matchMedia("(prefers-reduced-motion: reduce)").matches && !navigator.connection?.saveData) {
+  heroLoop.play().catch(() => {});
+}
