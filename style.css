@@ -228,3 +228,21 @@ figcaption { color: var(--mute); font-size: .84rem; margin-top: .53rem; }
 .book-top div{border-top:1px solid var(--rule);padding-top:.45rem}
 .book-top dt{font-size:.84rem;color:var(--mute)}
 .book-top dd{margin:0;font-variant-numeric:tabular-nums;font-weight:650}
+
+.proof{margin-block:2.4rem;border-top:1px solid var(--rule);padding-top:2rem}
+.proof h2{font-size:2.15rem;margin-bottom:.65rem}
+.proof>div p{max-width:66ch}
+.proof table{width:100%;border-collapse:collapse;margin-top:1.4rem;font-variant-numeric:lining-nums tabular-nums}
+.proof :is(td,th){padding:.7rem 1rem .7rem 0;border-bottom:1px solid var(--rule);text-align:left;vertical-align:baseline;font-weight:400}
+.proof thead th{font-size:.84rem;color:var(--mute)}
+.proof td{white-space:nowrap}
+.proof td:nth-child(3){font-weight:650}
+.proof td:last-child{color:var(--mute)}
+.proof-note{margin-top:.9rem;max-width:75ch;font-size:.84rem;color:var(--mute)}
+@media(max-width:44rem){
+  .proof tbody tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--rule);padding-block:.7rem}
+  .proof thead tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .proof thead th:first-child{display:none}
+  .proof tbody th{grid-column:1/-1}
+  .proof tbody :is(td,th){border:0;padding-block:.1rem}
+}
