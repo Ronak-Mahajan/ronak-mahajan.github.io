@@ -56,10 +56,10 @@ button, select { font: inherit; }
 .intro-lead { max-width: 42ch; margin-top: 1.3rem; font: clamp(1.5rem, 2.7vw, 2.4rem)/1.25 var(--serif); letter-spacing: -.025em; text-wrap: balance; }
 .text-link { font-weight: 550; text-underline-offset: .32em; }
 .aether-case-art img { display: block; width: 100%; height: auto; }
-.hero-art video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; }
-.hero-art details { margin-top: .3rem; }
-.hero-art summary { cursor: pointer; }
-.hero-art details p { margin-top: .5rem; text-align: start; }
+.hero-art video, .aether-demo video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; }
+.hero-art details, .aether-demo details { margin-top: .3rem; }
+.hero-art summary, .aether-demo summary { cursor: pointer; }
+.hero-art details p, .aether-demo details p { margin-top: .5rem; text-align: start; }
 figcaption { color: var(--mute); font-size: .84rem; margin-top: .53rem; }
 .hero-art figcaption, .aether-case-art figcaption { text-align: end; }
 

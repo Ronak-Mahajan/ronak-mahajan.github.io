@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src https://air-quality-api.open-meteo.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; media-src 'self'; font-src 'self'; connect-src https://air-quality-api.open-meteo.com; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="A universe at true scale, built in Rust: 1.94 million real stars, 266,000 real galaxies, and black holes ray-traced on the GPU and tested against general relativity.">
@@ -14,7 +14,7 @@
   <meta property="og:image" content="https://ronak-mahajan.github.io/media/aether.jpg">
   <link rel="canonical" href="https://ronak-mahajan.github.io/aether.html">
   <link rel="icon" href="./media/favicon.png">
-  <link rel="stylesheet" href="./style.css?v=scale-1">
+  <link rel="stylesheet" href="./style.css?v=demo-1">
 
   <script defer src="./site.js?v=exhibits-2"></script>
   <title>Aether Engine | Ronak Mahajan</title>
@@ -37,6 +37,17 @@
   <p class="byline">Rust, wgpu and WGSL · October 2026 to present</p>
   <h1>Aether Engine</h1>
   <p class="section-lede">A universe at true scale. Leave the surface of Mars, cross 27,000 light-years, and stop beside the black hole at the center of the Milky Way. The stars along the way include 1.94 million real ones, and the physics is tested against Einstein’s.</p>
+  <figure class="aether-case-art aether-demo">
+    <video controls playsinline preload="none" width="1920" height="1080" poster="./media/aether-demo.webp" src="./media/aether-demo.mp4" aria-label="One-minute silent video: sunrise over Earth, the sunlit Earth, the Sun, Saturn and the black hole Sagittarius A*"></video>
+    <figcaption>From Earth to the center of the Milky Way in one minute. Rendered frame by frame, not live. The Sun is a NASA photograph. No sound.
+      <details><summary>What is real, what is artistic, and credits</summary>
+        <p>Colors of the sunlit Earth and Saturn are estimates of natural color, and the sunlit Earth was then regraded by eye. The deep sea and the Sun’s glint are calculated; the bright shallows use the colors of NASA’s picture. Saturn’s bands all turn at one speed; the real ones differ. Sunlight reflected from Saturn’s rings onto its night side is not modeled. The Sun is a still photograph in extreme ultraviolet, in false color, with noise reduced and contrast raised, which also removed some of the finest real detail. The bright disk around Sagittarius A* is hypothetical; its turning speed is calculated. The stars behind it are generated and brightened, and no stars are drawn in the other shots. The black hole frames show what a camera at rest would see.</p>
+        <p>Artistic: the Earth’s reduced haze and raised contrast, city-light brightness, contrast and color, moonlight, cloud relief, wind and water clarity, parts of Saturn’s rings, limb and poles, and the disk’s size, pattern, brightened outer part and soft outer fade. The clouds are one fixed picture, with estimated thickness and height. Time is sped up: sunrise × 22, Earth × 1,000, Saturn × 3,600, black hole × 120.</p>
+        <p>Earth: NASA Earth Observatory. Blue Marble Next Generation, July 2004 (Reto Stöckli); clouds, published 2002 (R. Stöckli, R. Simmon and the MODIS teams); Black Marble 2016. Heights: NOAA NCEI, ETOPO 2022. Sun: NASA/SDO and the AIA science team, 171 Å, 2018-12-31, from NASA-IBM Surya-Bench, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, modified. Saturn’s rings: NASA/JPL/Space Science Institute (PIA11142, PIA08389), modified. Saturn’s moons, from USGS Astrogeology mosaics: Enceladus (Schenk and McKinnon), Tethys and Rhea (Roatsch, Kersten, Hoffmeister, Wählisch), Titan (Cassini ISS Team), Dione and Iapetus (Cassini and Voyager teams).</p>
+        <p>Saturn’s globe, modified: This work used data acquired from the NASA/ESA HST Space Telescope, associated with OPAL program (PI: Simon, GO13937), and archived by the Space Telescope Science Institute, which is operated by the Association of Universities for Research in Astronomy, Inc., under NASA contract NAS 5-26555. All maps are available at <a href="https://doi.org/10.17909/T9G593">doi:10.17909/T9G593</a>.</p>
+        <p>Tone curve of the sunlit Earth: part of Khronos PBR Neutral, Khronos Group, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, modified. Saturn’s color: Payne et al. (2025), <a href="https://doi.org/10.5281/zenodo.17470005">doi:10.5281/zenodo.17470005</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, modified. Ozone: Serdyuchenko et al. (2014), Gorshelev et al. (2014). Sea water: Pope and Fry (1997), Smith and Baker (1981). Saturn: Karkoschka (1994), Mallama et al. (2017), Mallama and Hilton (2018). Rings: Colwell et al. (2009), Nicholson et al. (2014), French et al. (2016, 2017). Sagittarius A*: Gillessen et al. (2017), through SIMBAD and VizieR, CDS, Strasbourg. Positions: NASA/JPL NAIF. Color table: CIE 1931, credited at the end of this page.</p>
+      </details></figcaption>
+  </figure>
   <figure class="aether-case-art"><img src="./media/aether.webp" width="1280" height="720" alt="Aether Engine rendering of a Kerr black hole and its accretion disk"><figcaption>A black hole of 6.5 billion Suns at a spin of 0.998, where 1 is the limit, ray-traced on a laptop GPU. The left side glares because that gas is racing toward you. The disk is hypothetical.</figcaption></figure>
   <dl class="scale">
     <div><dt>real stars</dt><dd>1,940,312</dd></div>
