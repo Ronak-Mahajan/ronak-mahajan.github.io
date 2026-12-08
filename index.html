@@ -36,17 +36,17 @@
   <section class="hero" aria-labelledby="hero-title">
     <div class="wrap hero-inner">
       <div class="intro"><h1 id="hero-title">Ronak Mahajan</h1>
-        <p>I study computer science and mathematics at Vanderbilt. I built an order book that replays a full NASDAQ trading day. Lately I’ve been working on a different kind of precision problem in <a href="#aether">Aether Engine</a>.</p>
+        <p>I study computer science and mathematics at Vanderbilt. I built an order book that replays a full NASDAQ trading day. Now I’m building <a href="#aether">Aether Engine</a>, a universe at true scale.</p>
         <a class="text-link" href="#work">Selected projects</a>
       </div>
-      <figure class="hero-art"><picture><source srcset="./media/aether-compact.webp" media="(max-width: 650px)"><img src="./media/aether.webp" width="1280" height="720" alt="Aether render of a spinning black hole with a bright, asymmetric accretion disk" fetchpriority="high"></picture><figcaption><a href="./aether.html">Aether Engine</a> · Kerr black hole, viewed at 80°</figcaption></figure>
+      <figure class="hero-art"><picture><source srcset="./media/aether-compact.webp" media="(max-width: 650px)"><img src="./media/aether.webp" width="1280" height="720" alt="Aether render of a spinning black hole with a bright, asymmetric accretion disk" fetchpriority="high"></picture><figcaption><a href="./aether.html">Aether Engine</a> · A spinning black hole, ray-traced on a laptop GPU</figcaption></figure>
     </div>
   </section>
   <section class="aether wrap" id="aether" aria-labelledby="aether-title">
   <div class="section-heading aether-heading">
     <div><h2 id="aether-title">Aether Engine</h2></div>
   </div>
-  <p class="section-lede">A true-scale universe simulator built in Rust. Fly from a planetary surface to deep space through a catalog of 1,940,312 measured stars, with deterministic generation filling in beyond the catalog.</p>
+  <p class="section-lede">A universe at true scale, built in Rust. Leave the surface of Mars and fly to the black hole at the center of the Milky Way, through a sky with 1,940,312 real stars and 266,635 real galaxies. The physics is tested against Einstein’s.</p>
   <div class="instrument" data-instrument>
     <div class="instrument-controls" data-tabs hidden aria-label="Explore Aether Engine architecture">
       <button id="tab-precision" aria-controls="panel-precision" type="button" data-view="precision">Spatial precision</button><button id="tab-catalog" aria-controls="panel-catalog" type="button" data-view="catalog">Catalog streaming</button><button id="tab-graphics" aria-controls="panel-graphics" type="button" data-view="graphics">GPU rendering</button>
@@ -54,14 +54,14 @@
 
     <section class="instrument-panel" id="panel-precision" data-panel="precision" aria-labelledby="heading-precision">
       <div class="instrument-copy">
-        <h3 id="heading-precision">Precision starts with the camera.</h3>
-        <p>128-bit fixed-point coordinates store positions at about one micrometer of resolution across a 30-gigaparsec range. The renderer works in camera-relative coordinates to preserve local detail on the GPU.</p>
+        <h3 id="heading-precision">Twice as wide as the observable universe.</h3>
+        <p>128-bit coordinates move in steps of about a micrometer, all the way from a grain of sand to another galaxy. The renderer works relative to the camera, so nearby detail stays sharp wherever you are.</p>
       </div>
     </section>
     <section class="instrument-panel" id="panel-catalog" data-panel="catalog" aria-labelledby="heading-catalog">
       <div class="instrument-copy">
-        <h3 id="heading-catalog">Read the stars in layers.</h3>
-        <p>The catalog pipeline compiles astronomical records into a memory-mapped octree. Magnitude-sorted levels of detail bring the brightest stars into view first as traversal works through visible regions.</p>
+        <h3 id="heading-catalog">1.94 million stars on a laptop.</h3>
+        <p>Star catalogs from Gaia and Hipparcos are compiled into a memory-mapped octree sorted by brightness, so the engine finds the stars you could see without reading the rest. Past the surveys, a seeded model generates new ones.</p>
       </div>
     </section>
     <section class="instrument-panel" id="panel-graphics" data-panel="graphics" aria-labelledby="heading-graphics">
@@ -71,7 +71,7 @@
       </div>
     </section>
   </div>
-  <a class="text-link" href="./aether.html#precision-lab">Try the coordinate precision experiment</a>
+  <a class="text-link" href="./aether.html">Explore Aether Engine</a>
 </section>
   <section class="wrap replay-feature" aria-labelledby="replay-title"><div>
     <h2 id="replay-title">A day on NASDAQ</h2>
