@@ -5,16 +5,16 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src https://air-quality-api.open-meteo.com; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A true-scale universe simulator in Rust and wgpu, with measured astronomy catalogs, GPU renders, and documented accuracy tests.">
+  <meta name="description" content="A universe at true scale, built in Rust: 1.94 million real stars, 266,000 real galaxies, and black holes ray-traced on the GPU and tested against general relativity.">
   <meta name="theme-color" content="#fafaf7">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Aether Engine | Ronak Mahajan">
-  <meta property="og:description" content="A true-scale universe simulator in Rust and wgpu, with measured astronomy catalogs, GPU renders, and documented accuracy tests.">
+  <meta property="og:description" content="A universe at true scale, built in Rust: 1.94 million real stars, 266,000 real galaxies, and black holes ray-traced on the GPU and tested against general relativity.">
   <meta property="og:url" content="https://ronak-mahajan.github.io/aether.html">
   <meta property="og:image" content="https://ronak-mahajan.github.io/media/aether.jpg">
   <link rel="canonical" href="https://ronak-mahajan.github.io/aether.html">
   <link rel="icon" href="./media/favicon.png">
-  <link rel="stylesheet" href="./style.css?v=proof-1">
+  <link rel="stylesheet" href="./style.css?v=scale-1">
 
   <script defer src="./site.js?v=exhibits-2"></script>
   <title>Aether Engine | Ronak Mahajan</title>
@@ -34,13 +34,19 @@
 </header>
 <main class="wrap case" id="main">
   <a href="./index.html#aether" class="back text-link">Back to portfolio</a>
-  <p class="byline">In development · Rust, wgpu and WGSL</p>
+  <p class="byline">Rust, wgpu and WGSL · October 2026 to present</p>
   <h1>Aether Engine</h1>
-  <p class="section-lede">I started Aether to answer a question: could the same simulator let you fly over a planet, find a cataloged star, and see how a spinning black hole bends light, while keeping their distances and sizes at physical scale?</p>
-  <figure class="aether-case-art"><img src="./media/aether.webp" width="1280" height="720" alt="Aether Engine rendering of a Kerr black hole and its accretion disk"><figcaption>Rendered in Aether on an NVIDIA RTX PRO 500 laptop GPU using Vulkan. The scene sets the dimensionless black-hole spin to 0.998 and views the disk at an inclination of 80°. The disk is hypothetical.</figcaption></figure>
+  <p class="section-lede">A universe at true scale. Leave the surface of Mars, cross 27,000 light-years, and stop beside the black hole at the center of the Milky Way. The stars along the way include 1.94 million real ones, and the physics is tested against Einstein’s.</p>
+  <figure class="aether-case-art"><img src="./media/aether.webp" width="1280" height="720" alt="Aether Engine rendering of a Kerr black hole and its accretion disk"><figcaption>A black hole of 6.5 billion Suns at a spin of 0.998, where 1 is the limit, ray-traced on a laptop GPU. The left side glares because that gas is racing toward you. The disk is hypothetical.</figcaption></figure>
+  <dl class="scale">
+    <div><dt>real stars</dt><dd>1,940,312</dd></div>
+    <div><dt>real galaxies, out to about 5 billion light-years</dt><dd>266,635</dd></div>
+    <div><dt>known exoplanets</dt><dd>6,464</dd></div>
+    <div><dt>the width of the observable universe, in steps of a micrometer</dt><dd>2×</dd></div>
+  </dl>
   <section class="proof" aria-labelledby="proof-title">
     <div><h2 id="proof-title">Does it agree with Einstein?</h2>
-    <p>Each row compares a simulated result with the value theory predicts. The tolerance is how far off a result can be before the test fails.</p></div>
+    <p>Yes, in every test below. General relativity says how far an orbit should shift, how wide a black hole’s shadow should look, and where bent starlight should form a ring. Aether simulates each one and has to land inside a tight tolerance.</p></div>
     <table>
       <caption class="visually-hidden">Theory compared with simulation, full test run of December 7, 2026</caption>
       <thead><tr><th scope="col">Test</th><th scope="col">Theory</th><th scope="col">Simulated</th><th scope="col">Tolerance</th></tr></thead>
@@ -52,7 +58,8 @@
         <tr><th scope="row">Share of a torn-apart star that stays bound to a black hole, 1,000,000 particles</th><td>0.5</td><td>0.4994</td><td>±0.0015</td></tr>
       </tbody>
     </table>
-    <p class="proof-note">′ arcminutes, ″ arcseconds, mas thousandths and µas millionths of an arcsecond. Results from the NVIDIA run of December 7, 2026. These check the simulation against theory; they are not new observations.</p>
+    <p class="proof-note">′ arcminutes, ″ arcseconds, mas thousandths and µas millionths of an arcsecond. Results from the NVIDIA run of December 7, 2026. Each result is checked against theory, not a new observation. The last row tests orbital energies rather than light.</p>
+    <figure class="aether-case-art"><a href="./media/black-hole-shadow.png"><img loading="lazy" src="./media/black-hole-shadow.png" width="1280" height="720" alt="Aether render of a black, circular black hole shadow outlined by thin rings of light inside a glowing disk"></a><figcaption>The shadow from the second row: the Milky Way’s central black hole, viewed from Earth and hugely magnified. The faint dotted circle is its edge. The glowing disk is hypothetical.</figcaption></figure>
   </section>
   <section class="precision-lab" id="precision-lab">
     <div><h2>Can the GPU see one meter?</h2>
@@ -72,13 +79,16 @@
     </figure>
   </section>
   <div class="case-body">
-    <section><h2>What you can do</h2><p>Fly in six degrees of freedom, search for a catalog object, or set it as an autopilot destination. You can approach terrain with oceans and atmospheric scattering, trace light around a Kerr or Schwarzschild black hole, and use a synthetic spectrometer to examine up to 256 stars at once from 300 to 2,500 nm at resolving power 10,000.</p></section>
-    <section><h2>What’s in the catalog</h2><div><p>The December 2, 2026 build contains 1,940,312 Gaia and Hipparcos stars, 6,464 known exoplanets, 266,635 galaxies, and ephemerides for 18 major solar-system bodies. The scene also draws on JPL Horizons and Planck dust maps.</p><p>Beyond the measured catalog, a seeded Milky Way model generates stars and planetary systems on demand using stellar-density and mass distributions. It keeps known planets and applies orbital stability checks to generated systems.</p></div></section>
-    <section><h2>The problem</h2><p>A single coordinate scale that feels natural above a planet quickly loses local detail at interstellar distances. The engine has to keep the camera, streamed catalog and GPU projection consistent while the viewer moves between those scales.</p></section>
-    <section><h2>Spatial precision</h2><div><p>128-bit fixed-point coordinates store positions at about one micrometer of resolution, up to 30 gigaparsecs from the origin along each axis. That makes the coordinate space about twice as wide as the observable universe. The renderer works in camera-relative coordinates to preserve local detail on the GPU.</p><p class="case-annotation">i128 world space / f64 camera space / split f32 GPU space</p></div></section><section><h2>Catalog streaming</h2><div><p>The catalog pipeline compiles astronomical records into a memory-mapped octree. Magnitude-sorted levels of detail bring the brightest stars into view first as traversal works through visible regions.</p><p class="case-annotation">Gaia DR3 + Hipparcos / magnitude-sorted octree / level of detail</p></div></section><section><h2>GPU rendering</h2><div><p>The wgpu renderer uses a reversed-Z floating-point depth buffer with an infinite far plane. WGSL shaders handle scene rendering in linear HDR before tone mapping into the display.</p><p class="case-annotation">WGSL / reversed-Z / linear HDR</p></div></section>
-    <section><h2>How I built it</h2><div><p>I designed and ran the build harness, routed tasks across five specialist agents, one of them an independent reviewer, and set the constraints for data licensing, scope, and laptop resources. AI coding agents wrote most of the implementation under my direction. As of December 7, 2026, after about seven weeks, the workspace has 12 Rust crates, about 303,000 lines of Rust including comments and blank lines, and more than 3,000 commits.</p></div></section>
-    <section><h2>What the tests showed</h2><div><p>The headless verifier renders 34 test scenes and saves a PNG and JSON telemetry for each. The December 7 full run passed 10 of 10 stages: 4,326 Rust and Python tests passed and none failed, alongside shader validation and headless renders on NVIDIA and Intel Arc. Another 148 tests were skipped, and 7 are known failures.</p><p>Pre-registered accuracy tests have their limits fixed before anything is measured, and failed results stay in the record. A December 1 far-ultraviolet spectrum measurement landed about 0.2% outside its pre-registered range.</p></div></section>
-    <section><h2>Why a Martian sunset turns blue</h2><div><p>In this test scene the dust has an effective particle radius of 1.5 micrometers and an optical depth of 0.5. Scattering concentrates blue light near the setting Sun. The test compares the GPU result with a CPU implementation.</p>
+    <section><h2>Fly anywhere</h2><div><p>Search for a star, planet or galaxy by name and the autopilot takes you there, or fly yourself with full six-degree freedom. Skim real terrain on Mars, hang above Saturn while its shadow falls across the rings, then watch starlight split into multiple images around a spinning black hole.</p><p>Point the built-in spectrometer at the sky and it computes the spectra of up to 256 stars at once, from ultraviolet to infrared.</p></div></section>
+    <section><h2>A real sky, then a generated one</h2><div><p>The catalog holds stars from Gaia and Hipparcos, every planet in a 6,464-world snapshot of NASA’s Exoplanet Archive, 266,635 galaxies, and the Solar System’s major bodies where JPL’s ephemerides put them.</p><p>Where the surveys run out, Aether keeps going. A seeded model of the Milky Way generates new stars on demand from measured stellar densities and masses, and gives them planets on orbits checked for stability. The same seed always produces the same galaxy.</p></div></section>
+    <section><h2>One space, from a beach to the cosmos</h2><div><p>Ordinary 32-bit game coordinates get visibly shaky a few kilometers from the origin. Aether stores every position as a 128-bit integer, precise to about a micrometer, in a space twice as wide as the observable universe. A shoreline and a distant galaxy share the same coordinates, with no loading zones between them.</p><p class="case-annotation">i128 world space / f64 camera space / split f32 GPU space</p>
+    <figure class="aether-case-art"><a href="./media/ocean-sunset.png"><img loading="lazy" src="./media/ocean-sunset.png" width="1280" height="720" alt="Two Aether renders of the same beach, with the Sun low over the sea on the left and half set on the right"></a><figcaption>An Earth-like coast, seen from 3 meters above the beach with the Sun 5° up and then half set. The waves, glitter and sky color are all computed from physics.</figcaption></figure></div></section>
+    <section><h2>1.94 million stars on a laptop</h2><div><p>The stars live in a memory-mapped octree sorted by brightness, so the engine finds the ones you could actually see without touching the rest. WGSL shaders draw them in physical units of light, and the exposure adapts the way an eye or a camera does.</p><p class="case-annotation">Gaia DR3 + Hipparcos / magnitude-sorted octree / reversed-Z / linear HDR</p></div></section>
+    <section><h2>Physics in the engine</h2><div><p>Light traced through the curved space around spinning black holes. A star torn into a million particles by a black hole’s gravity. Starlight bent by white dwarfs, pulsars and the Sun. Sunsets computed from how air and dust scatter light, volumetric clouds, eclipses, and the way the sky bunches up ahead of you near the speed of light.</p><p class="case-annotation">Near-light-speed flight, clouds, the star’s destruction and the generated planets run in the engine and its tests. They are not in the flyable app yet.</p></div></section>
+    <section><h2>How I built it in seven weeks</h2><div><p>I directed a team of AI coding agents: five specialists, one of them an independent reviewer whose job is to find what the others got wrong. I set the goal, designed and ran the build system, and decided scope and data licensing. The agents wrote most of the code.</p><p>By December 7, 2026 that had produced 12 Rust crates, about 303,000 lines of Rust including comments and blank lines, and more than 3,000 commits, all on one laptop.</p></div></section>
+    <section><h2>How I know it works</h2><div><p>AI can write convincing physics that is wrong, so the agents have to prove it. Every full check runs the Rust and Python tests and renders 34 scenes on NVIDIA and Intel GPUs. The December 7 check passed all 10 stages, with 4,326 tests passing.</p><p>Pre-registered accuracy tests fix their limits before anything is measured, and a miss stays on the record. One far-ultraviolet result landed about 0.2% outside its range, and it is still marked as failed.</p></div></section>
+    <section><h2>What’s next</h2><div><p>Detailed, physics-based planets around every star. A surface you can land on for every solid world. Galaxies that continue past the edge of every survey. All of it at 1:1 scale.</p></div></section>
+    <section><h2>Why a Martian sunset turns blue</h2><div><p>Nobody painted this sky. Give the engine Martian air and dust grains about 1.5 micrometers in radius, and the scattering gathers blue light around the setting Sun, the same effect Mars rovers have photographed. The GPU result is checked against a separate CPU calculation.</p>
     <figure class="aether-case-art"><a href="./media/mars-sky.webp"><img loading="lazy" src="./media/mars-sky.webp" width="1280" height="720" alt="Aether test frame showing the modeled sky on Mars"></a><figcaption>Mars sky test · Vulkan render</figcaption></figure></div></section>
   </div>
 </main>

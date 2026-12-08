@@ -246,3 +246,9 @@ figcaption { color: var(--mute); font-size: .84rem; margin-top: .53rem; }
   .proof tbody th{grid-column:1/-1}
   .proof tbody :is(td,th){border:0;padding-block:.1rem}
 }
+
+.scale{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.4rem;margin:2.2rem 0}
+.scale div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:.35rem;border-top:1px solid var(--rule);padding-top:.7rem}
+.scale dd{margin:0;font:400 clamp(1.9rem,3.4vw,2.9rem)/1.05 var(--serif);letter-spacing:-.04em;font-variant-numeric:lining-nums}
+.scale dt{font-size:.9rem;line-height:1.4;color:var(--mute)}
+@media(max-width:44rem){.scale{grid-template-columns:1fr 1fr}}
