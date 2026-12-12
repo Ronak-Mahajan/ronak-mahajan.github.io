@@ -4,109 +4,211 @@
   <meta charset="utf-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; media-src 'self'; font-src 'self'; connect-src https://air-quality-api.open-meteo.com; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Aether Engine | Ronak Mahajan</title>
   <meta name="description" content="A universe at true scale, built in Rust: 1.94 million real stars, 266,000 real galaxies, and black holes ray-traced on the GPU and tested against general relativity.">
-  <meta name="theme-color" content="#fafaf7">
+  <link rel="canonical" href="https://ronak-mahajan.github.io/aether.html">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ronak Mahajan">
   <meta property="og:title" content="Aether Engine | Ronak Mahajan">
   <meta property="og:description" content="A universe at true scale, built in Rust: 1.94 million real stars, 266,000 real galaxies, and black holes ray-traced on the GPU and tested against general relativity.">
   <meta property="og:url" content="https://ronak-mahajan.github.io/aether.html">
-  <meta property="og:image" content="https://ronak-mahajan.github.io/media/aether.jpg">
-  <link rel="canonical" href="https://ronak-mahajan.github.io/aether.html">
-  <link rel="icon" href="./media/favicon.png">
-  <link rel="stylesheet" href="./style.css?v=g2m-v2-1">
-
-  <script defer src="./site.js?v=exhibits-2"></script>
-  <title>Aether Engine | Ronak Mahajan</title>
+  <meta property="og:image" content="https://ronak-mahajan.github.io/media/og-aether.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Aether Engine: 1,940,312 real stars. The catalog holds stars from Gaia and Hipparcos, every planet in a 6,464-world snapshot of NASA’s Exoplanet Archive, 266,635 galaxies, and the Solar System’s major bodies where JPL’s ephemerides put them.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Aether Engine | Ronak Mahajan">
+  <meta name="twitter:description" content="A universe at true scale, built in Rust: 1.94 million real stars, 266,000 real galaxies, and black holes ray-traced on the GPU and tested against general relativity.">
+  <meta name="twitter:image" content="https://ronak-mahajan.github.io/media/og-aether.png">
+  <meta name="twitter:image:alt" content="Aether Engine: 1,940,312 real stars. The catalog holds stars from Gaia and Hipparcos, every planet in a 6,464-world snapshot of NASA’s Exoplanet Archive, 266,635 galaxies, and the Solar System’s major bodies where JPL’s ephemerides put them.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b0c0e" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="./media/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="./media/favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="./media/apple-touch-icon.png">
+  <link rel="preload" as="font" type="font/woff2" href="./media/old-standard-regular.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="./media/gauge-mono-light.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="./media/gauge-mono-regular.woff2" crossorigin>
+  <link rel="stylesheet" href="./instrument.css?v=inst-3">
+  <link rel="stylesheet" href="./aether.css?v=inst-3">
+  <link rel="stylesheet" href="./film.css?v=inst-3">
+  <link rel="modulepreload" href="./instrument.js?v=inst-3">
+  <script src="./boot.js?v=inst-3"></script>
+  <script type="module" src="./aether.js?v=inst-3"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <div class="wrap nav">
-    <a class="mark" href="./index.html" aria-label="Ronak Mahajan, home"><span class="brand">Ronak Mahajan</span></a>
-    <nav aria-label="Main navigation">
-      <a href="./index.html#work">Work</a>
-      <a href="./index.html#aether">Aether</a>
-      <a href="./index.html#about">About</a>
-    </nav>
+    <a class="mark" href="./index.html" aria-label="Ronak Mahajan, home">Ronak Mahajan</a>
+    <nav aria-label="Main navigation"><a href="./index.html#work">Work</a><a href="./index.html#aether">Aether</a><a href="./index.html#about">About</a></nav>
     <a class="nav-github" href="https://github.com/Ronak-Mahajan">GitHub</a>
   </div>
 </header>
-<main class="wrap case" id="main">
-  <a href="./index.html#aether" class="back text-link">Back to portfolio</a>
-  <p class="byline">Rust, wgpu and WGSL · October 2026 to present</p>
-  <h1>Aether Engine</h1>
-  <p class="section-lede">A universe at true scale. Leave the surface of Mars, cross 27,000 light-years, and stop beside the black hole at the center of the Milky Way. The stars along the way include 1.94 million real ones, and the physics is tested against Einstein’s.</p>
-  <figure class="aether-case-art aether-demo">
-    <video controls playsinline preload="none" width="1920" height="1080" poster="./media/aether-demo.webp" src="./media/aether-demo.mp4" aria-label="One-minute silent video: sunrise over Earth, the sunlit Earth, the Sun, Saturn and the black hole Sagittarius A*"></video>
-    <figcaption>From Earth to the center of the Milky Way in one minute. Rendered frame by frame, not live. The Sun is a NASA photograph. No sound.
-      <details><summary>What is real, what is artistic, and credits</summary>
+<main id="main">
+  <section class="ae-head" aria-labelledby="ae-title">
+    <div class="wrap">
+      <div class="ae-meta"><a href="./index.html#aether" class="back">Back to portfolio</a><p class="byline">Rust, wgpu and WGSL · October 2026 to present</p></div>
+      <h1 class="ae-title" id="ae-title">Aether Engine</h1>
+      <div class="grid ae-says">
+        <p class="lead">A universe at true scale. Leave the surface of Mars, cross 27,000 light-years, and stop beside the black hole at the center of the Milky Way. The stars along the way include 1.94 million real ones, and the physics is tested against Einstein’s.</p>
+      </div>
+      <div class="ae-measures grid">
+        <p class="label measures-label" id="measures-label">Measures</p>
+        <dl class="ae-dl" aria-labelledby="measures-label">
+          <div class="measure" data-capture><dt class="what label">real stars</dt><dd class="fig"><data class="r" value="1940312" data-rest data-what="real stars" data-w="The catalog holds stars from Gaia and Hipparcos, every planet in a 6,464-world snapshot of NASA’s Exoplanet Archive, 266,635 galaxies, and the Solar System’s major bodies where JPL’s ephemerides put them." data-lim="Where the surveys run out, Aether keeps going. A seeded model of the Milky Way generates new stars on demand from measured stellar densities and masses." data-limk="Scope">1,940,312</data></dd></div>
+          <div class="measure" data-capture><dt class="what label">real galaxies, out to about 5 billion light-years</dt><dd class="fig"><data class="r" value="266635" data-what="real galaxies, out to about 5 billion light-years" data-w="The catalog holds stars from Gaia and Hipparcos, every planet in a 6,464-world snapshot of NASA’s Exoplanet Archive, 266,635 galaxies, and the Solar System’s major bodies where JPL’s ephemerides put them.">266,635</data></dd></div>
+          <div class="measure" data-capture><dt class="what label">known exoplanets</dt><dd class="fig"><data class="r" value="6464" data-what="known exoplanets" data-w="The catalog holds stars from Gaia and Hipparcos, every planet in a 6,464-world snapshot of NASA’s Exoplanet Archive, 266,635 galaxies, and the Solar System’s major bodies where JPL’s ephemerides put them.">6,464</data></dd></div>
+          <div class="measure ae-wide" data-capture><dt class="what label">the width of the observable universe, covered at micrometer steps</dt><dd class="fig"><data class="r" value="370000" data-what="the width of the observable universe, covered at micrometer steps" data-w="Aether stores every position as a 128-bit integer, precise to about a micrometer, in a space about 370,000 times as wide as the observable universe.">~370,000×</data></dd></div>
+        </dl>
+        <div class="ae-win ae-win-cat">
+          <p class="window">The catalog holds stars from Gaia and Hipparcos, every planet in a 6,464-world snapshot of NASA’s Exoplanet Archive, 266,635 galaxies, and the Solar System’s major bodies where JPL’s ephemerides put them.</p>
+          <p class="limit"><span class="label">Scope</span> Where the surveys run out, Aether keeps going. A seeded model of the Milky Way generates new stars on demand from measured stellar densities and masses.</p>
+        </div>
+        <div class="ae-win ae-win-wide">
+          <p class="window">Aether stores every position as a 128-bit integer, precise to about a micrometer, in a space about 370,000 times as wide as the observable universe.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <figure class="plate plate-film" id="fig-1">
+    <div class="film-band">
+      <div class="plate-head wrap"><span class="label">Fig. 1</span><span class="label plate-what" id="fig-1-what">From Earth to the center of the Milky Way in one minute.</span></div>
+      <div class="plate-frame">
+        <video data-film controls playsinline preload="none" width="1920" height="1080" poster="./media/aether-demo.webp" src="./media/aether-demo.mp4" aria-label="One-minute silent video: sunrise over Earth, the sunlit Earth, the Sun, Saturn and the black hole Sagittarius A*"></video>
+        <span class="reticle" aria-hidden="true"></span>
+      </div>
+    </div>
+    <figcaption class="wrap grid film-cap">
+      <div class="film-cap-text">From Earth to the center of the Milky Way in one minute. Rendered frame by frame, not live. The Sun is a NASA photograph. No sound.
+        <details><summary>What is real, what is artistic, and credits</summary>
         <p>Colors of the sunlit Earth and Saturn are estimates of natural color, and the sunlit Earth was then regraded by eye. The deep sea and the Sun’s glint are calculated; the bright shallows use the colors of NASA’s picture. Saturn’s bands all turn at one speed; the real ones differ. Sunlight reflected from Saturn’s rings onto its night side is not modeled. The Sun is a still photograph in extreme ultraviolet, in false color, with noise reduced and contrast raised, which also removed some of the finest real detail. The bright disk around Sagittarius A* is hypothetical; its turning speed is calculated. The stars behind it are generated and brightened, and no stars are drawn in the other shots. The black hole frames show what a camera at rest would see.</p>
         <p>Artistic: the Earth’s reduced haze and raised contrast, city-light brightness, contrast and color, moonlight, cloud relief, wind and water clarity, parts of Saturn’s rings, limb and poles, and the disk’s size, pattern, brightened outer part and soft outer fade. The clouds are one fixed picture, with estimated thickness and height. Time is sped up: sunrise × 22, Earth × 1,000, Saturn × 3,600, black hole × 120.</p>
         <p>Earth: NASA Earth Observatory. Blue Marble Next Generation, July 2004 (Reto Stöckli); clouds, published 2002 (R. Stöckli, R. Simmon and the MODIS teams); Black Marble 2016. Heights: NOAA NCEI, ETOPO 2022. Sun: NASA/SDO and the AIA science team, 171 Å, 2018-12-31, from NASA-IBM Surya-Bench, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, modified. Saturn’s rings: NASA/JPL/Space Science Institute (PIA11142, PIA08389), modified. Saturn’s moons, from USGS Astrogeology mosaics: Enceladus (Schenk and McKinnon), Tethys and Rhea (Roatsch, Kersten, Hoffmeister, Wählisch), Titan (Cassini ISS Team), Dione and Iapetus (Cassini and Voyager teams).</p>
         <p>Saturn’s globe, modified: This work used data acquired from the NASA/ESA HST Space Telescope, associated with OPAL program (PI: Simon, GO13937), and archived by the Space Telescope Science Institute, which is operated by the Association of Universities for Research in Astronomy, Inc., under NASA contract NAS 5-26555. All maps are available at <a href="https://doi.org/10.17909/T9G593">doi:10.17909/T9G593</a>.</p>
         <p>Tone curve of the sunlit Earth: part of Khronos PBR Neutral, Khronos Group, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, modified. Saturn’s color: Payne et al. (2025), <a href="https://doi.org/10.5281/zenodo.17470005">doi:10.5281/zenodo.17470005</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, modified. Ozone: Serdyuchenko et al. (2014), Gorshelev et al. (2014). Sea water: Pope and Fry (1997), Smith and Baker (1981). Saturn: Karkoschka (1994), Mallama et al. (2017), Mallama and Hilton (2018). Rings: Colwell et al. (2009), Nicholson et al. (2014), French et al. (2016, 2017). Sagittarius A*: Gillessen et al. (2017), through SIMBAD and VizieR, CDS, Strasbourg. Positions: NASA/JPL NAIF. Color table: CIE 1931, credited at the end of this page.</p>
-      </details></figcaption>
+      </details></div>
+    </figcaption>
   </figure>
-  <figure class="aether-case-art"><img src="./media/aether.webp" width="1280" height="720" alt="Aether Engine rendering of a Kerr black hole and its accretion disk"><figcaption>A black hole of 6.5 billion Suns at a spin of 0.998, where 1 is the limit, ray-traced on a laptop GPU. The left side glares because that gas is racing toward you. The disk is hypothetical.</figcaption></figure>
-  <dl class="scale">
-    <div><dt>real stars</dt><dd>1,940,312</dd></div>
-    <div><dt>real galaxies, out to about 5 billion light-years</dt><dd>266,635</dd></div>
-    <div><dt>known exoplanets</dt><dd>6,464</dd></div>
-    <div><dt>the width of the observable universe, covered at micrometer steps</dt><dd>~370,000×</dd></div>
-  </dl>
-  <section class="proof" aria-labelledby="proof-title">
-    <div><h2 id="proof-title">Does it agree with Einstein?</h2>
-    <p>Yes, in every test below. General relativity says how far an orbit should shift, how wide a black hole’s shadow should look, and where bent starlight should form a ring. Aether simulates each one and has to land inside a tight tolerance.</p></div>
-    <table>
-      <caption class="visually-hidden">Theory compared with simulation, full test run of December 7, 2026</caption>
-      <thead><tr><th scope="col">Test</th><th scope="col">Theory</th><th scope="col">Simulated</th><th scope="col">Tolerance</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">Shift in the star S2’s orbit, per lap of the Milky Way’s central black hole</th><td>12.167′</td><td>12.167′</td><td>±0.01′</td></tr>
-        <tr><th scope="row">Width of that black hole’s shadow, seen from Earth, with no spin</th><td>53.001 µas</td><td>53.008 µas</td><td>±0.185 µas</td></tr>
-        <tr><th scope="row">Einstein ring around the white dwarf Stein 2051 B, radius</th><td>31.538 mas</td><td>31.541 mas</td><td>±0.139 mas</td></tr>
-        <tr><th scope="row">Einstein ring around the Sun, radius</th><td>1.6073″</td><td>1.6074″</td><td>±0.0028″</td></tr>
-        <tr><th scope="row">Share of a torn-apart star that stays bound to a black hole, 1,000,000 particles</th><td>0.5</td><td>0.4994</td><td>±0.0015</td></tr>
-      </tbody>
-    </table>
-    <p class="proof-note">′ arcminutes, ″ arcseconds, mas thousandths and µas millionths of an arcsecond. Results from the NVIDIA run of December 7, 2026. Each result is checked against theory, not a new observation. The last row tests orbital energies rather than light.</p>
-    <figure class="aether-case-art"><a href="./media/black-hole-shadow.png"><img loading="lazy" src="./media/black-hole-shadow.png" width="1280" height="720" alt="Aether render of a black, circular black hole shadow outlined by thin rings of light inside a glowing disk"></a><figcaption>The shadow from the second row: the Milky Way’s central black hole, viewed from Earth and hugely magnified. The faint dotted circle is its edge. The glowing disk is hypothetical.</figcaption></figure>
-  </section>
-  <section class="precision-lab" id="precision-lab">
-    <div><h2>Can the GPU see one meter?</h2>
-    <p>Place two points one meter apart along an axis. As their distance from the origin grows, a 32-bit float eventually rounds both positions to the same number. Subtracting the camera position first preserves their local separation.</p>
-    <label for="distance" hidden data-distance-label>Distance from origin</label>
-    <select id="distance" data-distance hidden><option value="1000">1 kilometer</option><option value="1000000">1,000 kilometers</option><option value="16777215">16,777,215 meters</option><option value="16777216">16,777,216 meters</option><option value="1000000000" selected>1 million kilometers</option><option value="150000000000">150 million kilometers</option></select></div>
-    <div class="precision-output" aria-live="polite"><div><span>World coordinates · f32</span><strong data-world>0 m</strong></div><div><span>Camera-relative · f32</span><strong data-relative>1 m</strong></div><p data-spacing>At 1 million kilometers, adjacent 32-bit positions are 64 meters apart.</p></div>
-    <figure class="precision-figure" data-precision-figure hidden>
-      <figcaption>Where the two points land after rounding</figcaption>
-      <div class="precision-track" aria-hidden="true"><span>World coordinates</span><div class="point-rail"><i class="point-a"></i><i class="point-b" data-world-point></i></div></div>
-      <div class="precision-track" aria-hidden="true"><span>Camera-relative</span><div class="point-rail"><i class="point-a"></i><i class="point-b"></i></div></div>
-      <div class="precision-track" aria-hidden="true"><span></span><div class="point-axis"><span>0 m</span><span>1 m</span></div></div>
-      <label for="distance-scrub">Scrub distance from the origin</label>
-      <input id="distance-scrub" data-distance-scrub type="range" min="0" max="5" step="1" value="4" aria-valuetext="1 million kilometers">
-      <div class="scrub-labels" aria-hidden="true"><span>1 km</span><span>150M km</span></div>
-      <p class="precision-threshold">Try the two stops near 16,777 km. Moving the origin from 16,777,215 m to 16,777,216 m doubles the spacing between floats. The second point then rounds onto the first.</p>
+
+  <div class="wrap">
+    <figure class="plate ae-side" id="fig-2" data-callouts>
+      <div class="plate-head"><span class="label">Fig. 2</span></div>
+      <div class="plate-frame">
+        <img src="./media/aether.webp" width="1280" height="720" alt="Aether Engine rendering of a Kerr black hole and its accretion disk" loading="lazy" decoding="async">
+        <ol class="callouts" id="callouts-2" aria-label="Notes on the image">
+          <li class="callout" style="--x:28%;--y:38%" data-kind="calc" data-up>The left side glares because that gas is racing toward you.</li>
+          <li class="callout" style="--x:58%;--y:64%" data-kind="hypo">The disk is hypothetical.</li>
+        </ol>
+        <span class="reticle" aria-hidden="true"></span>
+      </div>
+      <figcaption class="ae-side-notes">
+        <button class="callout-toggle text-link" type="button" aria-pressed="false" aria-controls="callouts-2">Show notes on the image</button>
+        <p class="caption" data-capture>A black hole of <data class="r" value="6500000000" data-w="A black hole of 6.5 billion Suns at a spin of 0.998, where 1 is the limit, ray-traced on a laptop GPU.">6.5 billion</data> Suns at a spin of <data class="r" value="0.998" data-w="A black hole of 6.5 billion Suns at a spin of 0.998, where 1 is the limit, ray-traced on a laptop GPU.">0.998</data>, where 1 is the limit, ray-traced on a laptop GPU. The left side glares because that gas is racing toward you. The disk is hypothetical.</p>
+      </figcaption>
     </figure>
+  </div>
+
+  <section class="sec proof" id="proof" aria-labelledby="proof-title">
+    <span class="sec-rule" aria-hidden="true"></span>
+    <div class="wrap">
+      <div class="sec-head grid"><p class="sec-no label">§ 1</p><h2 id="proof-title">Does it agree with Einstein?</h2></div>
+      <div class="grid ae-body">
+        <p class="ae-lede">Yes, in every test below. General relativity says how far an orbit should shift, how wide a black hole’s shadow should look, and where bent starlight should form a ring. Aether simulates each one and has to land inside a tight tolerance.</p>
+        <div class="ae-table">
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Theory compared with simulation" data-ink-scan>
+            <table class="proof-table">
+              <caption class="label">Theory compared with simulation, full test run of December 7, 2026</caption>
+              <thead><tr><th scope="col">Test</th><th scope="col">Theory</th><th scope="col">Simulated</th><th scope="col">Tolerance</th><th scope="col" class="tol-h" aria-hidden="true">Within tolerance</th></tr></thead>
+              <tbody>
+                <tr data-capture><th scope="row">Shift in the star S2’s orbit, per lap of the Milky Way’s central black hole</th><td data-k="Theory">12.167′</td><td class="sim" data-k="Simulated"><data class="r" value="12.167" data-what="Simulated · Shift in the star S2’s orbit, per lap of the Milky Way’s central black hole" data-w="Results from the NVIDIA run of December 7, 2026." data-lim="Each result is checked against theory, not a new observation.">12.167′</data></td><td data-k="Tolerance">±0.01′</td><td class="tol" aria-hidden="true"><span class="tol-band"><i class="tol-c"></i><i class="tol-m ink" style="--o:0"></i></span></td></tr>
+                <tr data-capture><th scope="row">Width of that black hole’s shadow, seen from Earth, with no spin</th><td data-k="Theory">53.001 µas</td><td class="sim" data-k="Simulated"><data class="r" value="53.008" data-what="Simulated · Width of that black hole’s shadow, seen from Earth, with no spin" data-w="Results from the NVIDIA run of December 7, 2026." data-lim="Each result is checked against theory, not a new observation.">53.008 µas</data></td><td data-k="Tolerance">±0.185 µas</td><td class="tol" aria-hidden="true"><span class="tol-band"><i class="tol-c"></i><i class="tol-m ink" style="--o:0.0378"></i></span></td></tr>
+                <tr data-capture><th scope="row">Einstein ring around the white dwarf Stein 2051 B, radius</th><td data-k="Theory">31.538 mas</td><td class="sim" data-k="Simulated"><data class="r" value="31.541" data-what="Simulated · Einstein ring around the white dwarf Stein 2051 B, radius" data-w="Results from the NVIDIA run of December 7, 2026." data-lim="Each result is checked against theory, not a new observation.">31.541 mas</data></td><td data-k="Tolerance">±0.139 mas</td><td class="tol" aria-hidden="true"><span class="tol-band"><i class="tol-c"></i><i class="tol-m ink" style="--o:0.0216"></i></span></td></tr>
+                <tr data-capture><th scope="row">Einstein ring around the Sun, radius</th><td data-k="Theory">1.6073″</td><td class="sim" data-k="Simulated"><data class="r" value="1.6074" data-what="Simulated · Einstein ring around the Sun, radius" data-w="Results from the NVIDIA run of December 7, 2026." data-lim="Each result is checked against theory, not a new observation.">1.6074″</data></td><td data-k="Tolerance">±0.0028″</td><td class="tol" aria-hidden="true"><span class="tol-band"><i class="tol-c"></i><i class="tol-m ink" style="--o:0.0357"></i></span></td></tr>
+                <tr data-capture><th scope="row">Share of a torn-apart star that stays bound to a black hole, 1,000,000 particles</th><td data-k="Theory">0.5</td><td class="sim" data-k="Simulated"><data class="r" value="0.4994" data-what="Simulated · Share of a torn-apart star that stays bound to a black hole, 1,000,000 particles" data-w="Results from the NVIDIA run of December 7, 2026." data-lim="Each result is checked against theory, not a new observation.">0.4994</data></td><td data-k="Tolerance">±0.0015</td><td class="tol" aria-hidden="true"><span class="tol-band"><i class="tol-c"></i><i class="tol-m ink" style="--o:-0.4"></i></span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="caption tol-key">Diagram: each band spans the tolerance; the mark is the simulated value.</p>
+        </div>
+        <p class="proof-note">′ arcminutes, ″ arcseconds, mas thousandths and µas millionths of an arcsecond. Results from the NVIDIA run of December 7, 2026. Each result is checked against theory, not a new observation. The last row tests orbital energies rather than light.</p>
+        <figure class="plate ae-plate" id="fig-3" data-callouts>
+          <div class="plate-head"><span class="label">Fig. 3</span></div>
+          <div class="plate-frame">
+            <a href="./media/black-hole-shadow.png"><img loading="lazy" decoding="async" data-src="./media/black-hole-shadow.png" width="1280" height="720" alt="Aether render of a black, circular black hole shadow outlined by thin rings of light inside a glowing disk"><noscript><img loading="lazy" decoding="async" src="./media/black-hole-shadow.png" width="1280" height="720" alt="Aether render of a black, circular black hole shadow outlined by thin rings of light inside a glowing disk"></noscript></a>
+            <ol class="callouts" id="callouts-3" aria-label="Notes on the image">
+              <li class="callout" style="--x:50%;--y:70%" data-kind="calc">The faint dotted circle is its edge.</li>
+              <li class="callout" style="--x:15%;--y:30%" data-kind="hypo">The glowing disk is hypothetical.</li>
+            </ol>
+            <span class="reticle" aria-hidden="true"></span>
+          </div>
+          <button class="callout-toggle text-link" type="button" aria-pressed="false" aria-controls="callouts-3">Show notes on the image</button>
+          <figcaption class="caption">The shadow from the second row: the Milky Way’s central black hole, viewed from Earth and hugely magnified. The faint dotted circle is its edge. The glowing disk is hypothetical.</figcaption>
+        </figure>
+      </div>
+    </div>
   </section>
+
+  <section class="bench sec precision-lab" id="precision-lab" aria-labelledby="precision-title">
+    <div class="wrap">
+      <div class="sec-head grid"><p class="sec-no label">§ 2</p><h2 id="precision-title">Can the GPU see one meter?</h2></div>
+      <div class="grid pl-grid">
+        <div class="pl-intro">
+          <p class="ae-lede">Place two points one meter apart along an axis. As their distance from the origin grows, a 32-bit float eventually rounds both positions to the same number. Subtracting the camera position first preserves their local separation.</p>
+          <label for="distance" hidden data-distance-label>Distance from origin</label>
+          <select id="distance" data-distance hidden><option value="1000">1 kilometer</option><option value="1000000">1,000 kilometers</option><option value="16777215">16,777,215 meters</option><option value="16777216">16,777,216 meters</option><option value="1000000000" selected>1 million kilometers</option><option value="150000000000">150 million kilometers</option></select>
+        </div>
+        <div class="precision-output" aria-live="polite">
+          <div class="pl-out" data-capture><span class="label">World coordinates · <span class="nc">f32</span></span><strong class="fig fig-lg"><data class="r" id="pl-world" value="0" data-what="World coordinates · f32" data-w="Place two points one meter apart along an axis." data-world>0 m</data></strong></div>
+          <div class="pl-out" data-capture><span class="label">Camera-relative · <span class="nc">f32</span></span><strong class="fig fig-lg"><data class="r" id="pl-rel" value="1" data-what="Camera-relative · f32" data-w="Place two points one meter apart along an axis." data-relative>1 m</data></strong></div>
+          <p class="pl-spacing" data-spacing>At 1 million kilometers, adjacent 32-bit positions are 64 meters apart.</p>
+        </div>
+        <figure class="precision-figure" data-precision-figure hidden>
+          <figcaption class="label">Where the two points land after rounding</figcaption>
+          <div class="precision-track" aria-hidden="true"><span class="label">World coordinates</span><div class="point-rail"><i class="point-a"></i><i class="point-b" data-world-point></i></div></div>
+          <div class="precision-track" aria-hidden="true"><span class="label">Camera-relative</span><div class="point-rail"><i class="point-a"></i><i class="point-b"></i></div></div>
+          <div class="precision-track" aria-hidden="true"><span></span><div class="point-axis"><span>0 m</span><span>1 m</span></div></div>
+          <div class="pl-scrub">
+            <label class="label" for="distance-scrub">Scrub distance from the origin</label>
+            <div class="pl-range"><input id="distance-scrub" data-distance-scrub type="range" min="0" max="5" step="1" value="4" aria-valuetext="1 million kilometers" aria-describedby="pl-world"><span class="pl-detents" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+            <div class="scrub-labels" aria-hidden="true"><span>1 km</span><span>150M km</span></div>
+          </div>
+          <p class="precision-threshold">Try the two stops near 16,777 km. Moving the origin from 16,777,215 m to 16,777,216 m doubles the spacing between floats. The second point then rounds onto the first.</p>
+        </figure>
+      </div>
+    </div>
+  </section>
+
   <!-- Claims come from aether-demo-portfolio-writeup.md, v2 MEASURED rows 1, 5, 11, 25, 35-39 and sections 1 and 3. -->
-  <section class="g2m-v2" id="galaxy-to-moon-v2" aria-labelledby="g2m-v2-title">
-    <h2 id="g2m-v2-title">From 1 parsec out to the Moon, in 47 seconds</h2>
-    <p>One unbroken camera path in Aether, rendered frame by frame offline, not live. It starts about 1 parsec (206,000 AU) from the Moon, falls through the Solar System to the Earth, swings to the Moon, and ends 140 km above it. A Rust and wgpu engine drew it, built by AI coding agents I directed, and a CPU test checked the path before any rendering.</p>
-    <figure class="aether-case-art aether-demo">
-      <video controls muted playsinline preload="metadata" width="1920" height="1080" poster="./media/galaxy-to-moon-v2-poster.webp" src="./media/galaxy-to-moon-v2-web.mp4" aria-label="47-second silent video: a camera flight from 1 parsec out, past the Earth, to 140 kilometers above the Moon">
-        <track kind="captions" src="./media/galaxy-to-moon-v2-captions.vtt" srclang="en" label="English">
-      </video>
-      <figcaption>Galaxy to Moon, 47 seconds, 1920 by 1080 at 60 frames per second. No sound.</figcaption>
-    </figure>
-    <ul class="g2m-highlights">
-      <li>47 s and 2,820 frames at 60 fps. Near-black frames add up to 3.47 s, against 26.7 s in my first version, and no frame is blank.</li>
-      <li>The Earth fills at least 30% of the frame height for 4.22 s (12.98 to 17.18 s), and 44 to 52% from 13.2 to 17 s.</li>
-      <li>The shot ends 140 km above the Moon, about 175 km south of the Apollo 11 landing site, with the site in frame.</li>
-      <li>The clock is held at one instant (2027-07-11 12:00 TDB), so this is a flight through a frozen moment, not a journey at real speed.</li>
-    </ul>
-    <p class="case-annotation">Limits: the Sun is under 20 pixels across (at 1080p) for the first 7.33 s. The Moon is never shown as a crescent (gibbous only), and lunar relief shading improvements are not in this render. Rendered offline, not real time.</p>
-    <details class="g2m-credits" open><summary>Credits</summary>
+  <section class="sec g2m-v2" id="galaxy-to-moon-v2" aria-labelledby="g2m-v2-title">
+    <span class="sec-rule" aria-hidden="true"></span>
+    <div class="wrap">
+      <div class="sec-head grid"><p class="sec-no label">§ 3</p><h2 id="g2m-v2-title">From 1 parsec out to the Moon, in 47 seconds</h2></div>
+      <div class="grid ae-body">
+        <p class="ae-lede">One unbroken camera path in Aether, rendered frame by frame offline, not live. It starts about 1 parsec (206,000 AU) from the Moon, falls through the Solar System to the Earth, swings to the Moon, and ends 140 km above it. A Rust and wgpu engine drew it, built by AI coding agents I directed, and a CPU test checked the path before any rendering.</p>
+        <figure class="plate ae-plate plate-g2m" id="fig-4">
+          <div class="plate-head"><span class="label">Fig. 4</span></div>
+          <div class="plate-frame">
+            <video data-film controls muted playsinline preload="none" width="1920" height="1080" poster="./media/galaxy-to-moon-v2-poster.webp" src="./media/galaxy-to-moon-v2-web.mp4" aria-label="47-second silent video: a camera flight from 1 parsec out, past the Earth, to 140 kilometers above the Moon">
+              <track kind="captions" src="./media/galaxy-to-moon-v2-captions.vtt" srclang="en" label="English">
+            </video>
+            <span class="reticle" aria-hidden="true"></span>
+          </div>
+          <figcaption class="caption" data-capture>Galaxy to Moon, <data class="r" value="47" data-w="Galaxy to Moon, 47 seconds, 1920 by 1080 at 60 frames per second.">47 seconds</data>, 1920 by 1080 at 60 frames per second. No sound.</figcaption>
+        </figure>
+        <ul class="g2m-highlights">
+          <li data-capture><data class="r" value="47" data-w="47 s and 2,820 frames at 60 fps." data-lim="Limits: the Sun is under 20 pixels across (at 1080p) for the first 7.33 s." data-limk="">47 s</data> and 2,820 frames at 60 fps. Near-black frames add up to <data class="r" value="3.47" data-w="Near-black frames add up to 3.47 s, against 26.7 s in my first version, and no frame is blank.">3.47 s</data>, against 26.7 s in my first version, and no frame is blank.</li>
+          <li data-capture>The Earth fills at least 30% of the frame height for <data class="r" value="4.22" data-w="The Earth fills at least 30% of the frame height for 4.22 s (12.98 to 17.18 s), and 44 to 52% from 13.2 to 17 s.">4.22 s</data> (12.98 to 17.18 s), and 44 to 52% from 13.2 to 17 s.</li>
+          <li data-capture>The shot ends <data class="r" value="140" data-w="The shot ends 140 km above the Moon, about 175 km south of the Apollo 11 landing site, with the site in frame.">140 km</data> above the Moon, about 175 km south of the Apollo 11 landing site, with the site in frame.</li>
+          <li>The clock is held at one instant (2027-07-11 12:00 TDB), so this is a flight through a frozen moment, not a journey at real speed.</li>
+        </ul>
+        <p class="limit g2m-limits">Limits: the Sun is under 20 pixels across (at 1080p) for the first 7.33 s. The Moon is never shown as a crescent (gibbous only), and lunar relief shading improvements are not in this render. Rendered offline, not real time.</p>
+        <div class="g2m-credits-wrap">
+        <details class="g2m-credits" open><summary>Credits</summary>
+      <div class="cr-cols">
       <p>Land and sea colour: NASA Blue Marble: Next Generation (July 2004); clouds: NASA 'Blue Marble: Clouds' (published 2002), one fixed picture; sea outline: NOAA ETOPO 2022. Clouds: thickness and heights estimated; their relief is artistic. Sea: glint and deep water calculated, bright shallows from the picture; wind and water clarity artistic. City lights brightened: NASA Black Marble 2016 (NASA Earth Observatory, Suomi NPP VIIRS), contrast artistic. Moonlight is artistic. Blue Marble: Next Generation was produced by Reto Stockli, NASA Earth Observatory (NASA Goddard Space Flight Center). Ozone: Serdyuchenko et al. (2014), Gorshelev et al. (2014). Sea water: Pope and Fry (1997), Smith and Baker (1981).</p>
       <p>Stars: ESA/Gaia/DPAC (Gaia DR3, CC BY-NC 3.0 IGO, non-commercial) and ESA Hipparcos; Gaia Collaboration, Vallenari et al. (2023), A&amp;A 674, A1; non-commercial student/portfolio use only.</p>
       <p>Star brightness (some stars): derived from the PHOENIX model spectra (Husser et al. 2013, A&amp;A 553, A6; G&ouml;ttingen Spectral Library) and the Castelli&ndash;Kurucz ATLAS9 grid (Castelli &amp; Kurucz 2003, IAU Symposium 210; via STScI/MAST); only derived values are used, no model data is redistributed.</p>
@@ -118,25 +220,159 @@
       <p>Moon brightness calibration: Payne et al. (2025), <a href="https://doi.org/10.5281/zenodo.17470005">doi:10.5281/zenodo.17470005</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, modified; TSIS-1 Hybrid Solar Reference Spectrum, Coddington et al. (2021), Geophys. Res. Lett. 48, e2020GL091709, data from LASP LISIRD.</p>
       <p>Positions: JPL planetary and lunar ephemeris DE440 (Park, Folkner, Williams and Boggs 2021, AJ 161, 105), from NASA/JPL NAIF; trimmed and repacked by AetherEngine (modified).</p>
       <p>Apollo Lunar Module model: NASA 3D Resources, “Apollo Lunar Module” (free and without copyright). No NASA endorsement is implied.</p>
+      </div>
     </details>
+        </div>
+      </div>
+    </div>
   </section>
-  <div class="case-body">
-    <section><h2>Fly anywhere</h2><div><p>Search for a star, planet or galaxy by name and the autopilot takes you there, or fly yourself with full six-degree freedom. Skim real terrain on Mars, hang above Saturn while its shadow falls across the rings, then watch starlight split into multiple images around a spinning black hole.</p><p>Point the built-in spectrometer at the sky and it computes the spectra of up to 256 stars at once, from near-ultraviolet to infrared.</p></div></section>
-    <section><h2>A real sky, then a generated one</h2><div><p>The catalog holds stars from Gaia and Hipparcos, every planet in a 6,464-world snapshot of NASA’s Exoplanet Archive, 266,635 galaxies, and the Solar System’s major bodies where JPL’s ephemerides put them.</p><p>Where the surveys run out, Aether keeps going. A seeded model of the Milky Way generates new stars on demand from measured stellar densities and masses. The same seed always produces the same galaxy. The engine can also give those stars planets on orbits checked for stability, which the flyable app doesn’t show yet.</p></div></section>
-    <section><h2>One space, from a beach to the cosmos</h2><div><p>Ordinary 32-bit game coordinates lose detail as you move away from the origin. Aether stores every position as a 128-bit integer, precise to about a micrometer, in a space about 370,000 times as wide as the observable universe. A shoreline and a distant galaxy share the same coordinates, with no loading zones between them.</p><p class="case-annotation">i128 world space / f64 camera space / split f32 GPU space</p>
-    <figure class="aether-case-art"><a href="./media/ocean-sunset.png"><img loading="lazy" src="./media/ocean-sunset.png" width="1280" height="720" alt="Two Aether renders of the same beach, with the Sun low over the sea on the left and half set on the right"></a><figcaption>An Earth-like coast, seen from 3 meters above the beach with the Sun 5° up and then half set. The waves and glitter come from measured ocean statistics, and the sky color from how air scatters light.</figcaption></figure></div></section>
-    <section><h2>1.94 million stars on a laptop</h2><div><p>The stars live in a memory-mapped octree sorted by brightness, so the engine finds the ones you could actually see without touching the rest. WGSL shaders draw them in physical units of light, and the exposure adapts the way an eye or a camera does.</p><p class="case-annotation">Gaia DR3 + Hipparcos / magnitude-sorted octree / reversed-Z / linear HDR</p></div></section>
-    <section><h2>Physics in the engine</h2><div><p>Light traced through the curved space around spinning black holes. A star torn into a million particles by a black hole’s gravity. Starlight bent by white dwarfs, pulsars and the Sun. Sunsets computed from how air and dust scatter light, volumetric clouds, eclipses, and the way the sky bunches up ahead of you near the speed of light.</p><p class="case-annotation">Near-light-speed flight, clouds and the star’s destruction run in the engine’s test scenes. They are not in the flyable app yet.</p></div></section>
-    <section><h2>How I built it in under seven weeks</h2><div><p>I directed a team of AI coding agents: five specialists, one of them an independent reviewer whose job is to find what the others got wrong. I set the goal, designed and ran the build system, and decided scope and data licensing. The agents wrote most of the code.</p><p>By December 7, 2026 that had produced 12 Rust crates, about 303,000 lines of Rust including comments and blank lines, and more than 3,000 commits, all on one laptop.</p></div></section>
-    <section><h2>How I know it works</h2><div><p>AI can write convincing physics that is wrong, so the agents have to prove it. Every full check runs the Rust and Python tests and renders 34 scenes on NVIDIA and Intel GPUs. The December 7 check passed all 10 stages, with 4,326 tests passing.</p><p>Pre-registered accuracy tests fix their limits before anything is measured, and a miss stays on the record. One far-ultraviolet result landed about 0.2% outside its range, and it is still marked as failed.</p></div></section>
-    <section><h2>What’s next</h2><div><p>Detailed, physics-based planets around every star. A surface you can land on for every solid world. Galaxies that continue past the edge of every survey. All of it at 1:1 scale.</p></div></section>
-    <section><h2>Why a Martian sunset turns blue</h2><div><p>Nobody painted this sky. Give the engine Martian air and dust grains about 1.5 micrometers in radius, and the scattering gathers blue light around the setting Sun, the same effect Mars rovers have photographed. The GPU result is checked against a separate CPU calculation.</p>
-    <figure class="aether-case-art"><a href="./media/mars-sky.webp"><img loading="lazy" src="./media/mars-sky.webp" width="1280" height="720" alt="Aether test frame showing the modeled sky on Mars"></a><figcaption>Mars sky test · Vulkan render</figcaption></figure></div></section>
+
+  <div class="ae-notes-band">
+    <div class="wrap ae-notes">
+      <section class="ae-note" id="fly-anywhere" aria-labelledby="fly-title">
+        <span class="sec-rule" aria-hidden="true"></span>
+        <div class="ae-note-head"><p class="sec-no label">§ 4</p><h2 id="fly-title">Fly anywhere</h2></div>
+        <div class="ae-note-body">
+          <div class="prose">
+            <p>Search for a star, planet or galaxy by name and the autopilot takes you there, or fly yourself with full six-degree freedom. Skim real terrain on Mars, hang above Saturn while its shadow falls across the rings, then watch starlight split into multiple images around a spinning black hole.</p>
+            <p>Point the built-in spectrometer at the sky and it computes the spectra of up to <data class="r" value="256" data-w="Point the built-in spectrometer at the sky and it computes the spectra of up to 256 stars at once, from near-ultraviolet to infrared.">256</data> stars at once, from near-ultraviolet to infrared.</p>
+          </div>
+        </div>
+      </section>
+      <section class="ae-note" id="real-sky" aria-labelledby="sky-title">
+        <span class="sec-rule" aria-hidden="true"></span>
+        <div class="ae-note-head"><p class="sec-no label">§ 5</p><h2 id="sky-title">A real sky, then a generated one</h2></div>
+        <div class="ae-note-body">
+          <div class="prose">
+            <p>The catalog holds stars from Gaia and Hipparcos, every planet in a 6,464-world snapshot of NASA’s Exoplanet Archive, 266,635 galaxies, and the Solar System’s major bodies where JPL’s ephemerides put them.</p>
+            <p>Where the surveys run out, Aether keeps going. A seeded model of the Milky Way generates new stars on demand from measured stellar densities and masses. The same seed always produces the same galaxy. The engine can also give those stars planets on orbits checked for stability, which the flyable app doesn’t show yet.</p>
+          </div>
+        </div>
+      </section>
+      <section class="ae-note ae-note-wide" id="one-space" aria-labelledby="space-title">
+        <span class="sec-rule" aria-hidden="true"></span>
+        <div class="ae-note-head"><p class="sec-no label">§ 6</p><h2 id="space-title">One space, from a beach to the cosmos</h2></div>
+        <div class="ae-note-body">
+          <div class="prose">
+            <p>Ordinary 32-bit game coordinates lose detail as you move away from the origin. Aether stores every position as a 128-bit integer, precise to about a micrometer, in a space about 370,000 times as wide as the observable universe. A shoreline and a distant galaxy share the same coordinates, with no loading zones between them.</p>
+            <p class="label ae-note"><span class="nc">i128</span> world space / <span class="nc">f64</span> camera space / split <span class="nc">f32</span> GPU space</p>
+          </div>
+          <figure class="plate ae-plate" id="fig-5" data-callouts>
+            <div class="plate-head"><span class="label">Fig. 5</span></div>
+            <div class="plate-frame">
+              <a href="./media/ocean-sunset.png"><img loading="lazy" decoding="async" src="./media/ocean-sunset.png" width="1280" height="720" alt="Two Aether renders of the same beach, with the Sun low over the sea on the left and half set on the right"></a>
+              <ol class="callouts" id="callouts-5" aria-label="Notes on the image">
+                <li class="callout" style="--x:30%;--y:60%" data-kind="calc">The waves and glitter come from measured ocean statistics, and the sky color from how air scatters light.</li>
+              </ol>
+              <span class="reticle" aria-hidden="true"></span>
+            </div>
+            <button class="callout-toggle text-link" type="button" aria-pressed="false" aria-controls="callouts-5">Show notes on the image</button>
+            <figcaption class="caption" data-capture>An Earth-like coast, seen from <data class="r" value="3" data-w="An Earth-like coast, seen from 3 meters above the beach with the Sun 5° up and then half set.">3 meters</data> above the beach with the Sun 5° up and then half set. The waves and glitter come from measured ocean statistics, and the sky color from how air scatters light.</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="ae-note" id="stars" aria-labelledby="stars-title">
+        <span class="sec-rule" aria-hidden="true"></span>
+        <div class="ae-note-head"><p class="sec-no label">§ 7</p><h2 id="stars-title">1.94 million stars on a laptop</h2></div>
+        <div class="ae-note-body">
+          <div class="prose">
+            <p>The stars live in a memory-mapped octree sorted by brightness, so the engine finds the ones you could actually see without touching the rest. WGSL shaders draw them in physical units of light, and the exposure adapts the way an eye or a camera does.</p>
+            <p class="label ae-note">Gaia DR3 + Hipparcos / magnitude-sorted octree / reversed-Z / linear HDR</p>
+          </div>
+        </div>
+      </section>
+      <section class="ae-note" id="physics" aria-labelledby="physics-title">
+        <span class="sec-rule" aria-hidden="true"></span>
+        <div class="ae-note-head"><p class="sec-no label">§ 8</p><h2 id="physics-title">Physics in the engine</h2></div>
+        <div class="ae-note-body">
+          <div class="prose">
+            <p>Light traced through the curved space around spinning black holes. A star torn into a million particles by a black hole’s gravity. Starlight bent by white dwarfs, pulsars and the Sun. Sunsets computed from how air and dust scatter light, volumetric clouds, eclipses, and the way the sky bunches up ahead of you near the speed of light.</p>
+            <p class="limit">Near-light-speed flight, clouds and the star’s destruction run in the engine’s test scenes. They are not in the flyable app yet.</p>
+          </div>
+        </div>
+      </section>
+      <section class="ae-note" id="built" aria-labelledby="built-title">
+        <span class="sec-rule" aria-hidden="true"></span>
+        <div class="ae-note-head"><p class="sec-no label">§ 9</p><h2 id="built-title">How I built it in under seven weeks</h2></div>
+        <div class="ae-note-body">
+          <div class="prose">
+            <p>I directed a team of AI coding agents: five specialists, one of them an independent reviewer whose job is to find what the others got wrong. I set the goal, designed and ran the build system, and decided scope and data licensing. The agents wrote most of the code.</p>
+            <p>By December 7, 2026 that had produced <data class="r" value="12" data-w="By December 7, 2026 that had produced 12 Rust crates, about 303,000 lines of Rust including comments and blank lines, and more than 3,000 commits, all on one laptop.">12</data> Rust crates, about 303,000 lines of Rust including comments and blank lines, and more than 3,000 commits, all on one laptop.</p>
+          </div>
+        </div>
+      </section>
+      <section class="ae-note" id="verification" aria-labelledby="verify-title">
+        <span class="sec-rule" aria-hidden="true"></span>
+        <div class="ae-note-head"><p class="sec-no label">§ 10</p><h2 id="verify-title">How I know it works</h2></div>
+        <div class="ae-note-body">
+          <div class="prose">
+            <p>AI can write convincing physics that is wrong, so the agents have to prove it. Every full check runs the Rust and Python tests and renders <data class="r" value="34" data-w="Every full check runs the Rust and Python tests and renders 34 scenes on NVIDIA and Intel GPUs.">34</data> scenes on NVIDIA and Intel GPUs. The December 7 check passed all 10 stages, with <data class="r" value="4326" data-w="The December 7 check passed all 10 stages, with 4,326 tests passing." data-lim="One far-ultraviolet result landed about 0.2% outside its range, and it is still marked as failed.">4,326</data> tests passing.</p>
+            <p>Pre-registered accuracy tests fix their limits before anything is measured, and a miss stays on the record. One far-ultraviolet result landed about 0.2% outside its range, and it is still marked as failed.</p>
+          </div>
+        </div>
+      </section>
+      <section class="ae-note" id="next" aria-labelledby="next-title">
+        <span class="sec-rule" aria-hidden="true"></span>
+        <div class="ae-note-head"><p class="sec-no label">§ 11</p><h2 id="next-title">What’s next</h2></div>
+        <div class="ae-note-body">
+          <div class="prose">
+            <p>Detailed, physics-based planets around every star. A surface you can land on for every solid world. Galaxies that continue past the edge of every survey. All of it at 1:1 scale.</p>
+          </div>
+        </div>
+      </section>
+    </div>
   </div>
-  <p class="proof-note">Colors in the renders are computed from <a href="https://doi.org/10.25039/CIE.DS.xvudnb9b">Colour-matching functions of CIE 1931 standard colorimetric observer</a>, International Commission on Illumination (CIE), Vienna, 2019, licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+
+  <section class="sec ae-sec" id="mars" aria-labelledby="mars-title">
+    <span class="sec-rule" aria-hidden="true"></span>
+    <div class="wrap">
+      <div class="sec-head grid"><p class="sec-no label">§ 12</p><h2 id="mars-title">Why a Martian sunset turns blue</h2></div>
+      <div class="grid ae-body">
+        <div class="prose">
+          <p>Nobody painted this sky. Give the engine Martian air and dust grains <data class="r" value="1.5" data-w="Give the engine Martian air and dust grains about 1.5 micrometers in radius, and the scattering gathers blue light around the setting Sun, the same effect Mars rovers have photographed.">about 1.5 micrometers</data> in radius, and the scattering gathers blue light around the setting Sun, the same effect Mars rovers have photographed. The GPU result is checked against a separate CPU calculation.</p>
+        </div>
+        <figure class="plate ae-plate" id="fig-6" data-callouts>
+          <div class="plate-head"><span class="label">Fig. 6</span></div>
+          <div class="plate-frame">
+            <a href="./media/mars-sky.webp"><img loading="lazy" decoding="async" src="./media/mars-sky.webp" width="1280" height="720" alt="Aether test frame showing the modeled sky on Mars"></a>
+            <ol class="callouts" id="callouts-6" aria-label="Notes on the image">
+              <li class="callout" style="--x:25%;--y:80%" data-kind="calc">The GPU result is checked against a separate CPU calculation.</li>
+            </ol>
+            <span class="reticle" aria-hidden="true"></span>
+          </div>
+          <button class="callout-toggle text-link" type="button" aria-pressed="false" aria-controls="callouts-6">Show notes on the image</button>
+          <figcaption class="caption">Mars sky test · Vulkan render</figcaption>
+        </figure>
+        <p class="caption ae-cie">Colors in the renders are computed from <a href="https://doi.org/10.25039/CIE.DS.xvudnb9b">Colour-matching functions of CIE 1931 standard colorimetric observer</a>, International Commission on Illumination (CIE), Vienna, 2019, licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+      </div>
+    </div>
+  </section>
+  <div class="wrap case-pager">
+    <nav class="pager" aria-label="More projects">
+      <a class="pager-prev" href="./index.html#work"><span class="label">← Back to portfolio</span><span class="pager-title">Selected work</span></a>
+      <a class="pager-next" href="./projects/neural-options-lab.html"><span class="label">Next · 01 →</span><span class="pager-title">Neural Options Lab</span><span class="claim">A neural pricer for arithmetic Asian options, benchmarked against 200,000-path Monte Carlo.</span></a>
+    </nav>
+  </div>
 </main>
 <footer class="footer"><div class="wrap footer-inner">
-    <span>Ronak Mahajan</span>
-    <div class="footer-links"><a href="https://www.linkedin.com/in/ronak-mahajan/">LinkedIn</a><a href="https://github.com/Ronak-Mahajan">GitHub</a></div></div></footer>
+  <p class="footer-name">Ronak Mahajan</p>
+  <div class="footer-links"><a href="https://www.linkedin.com/in/ronak-mahajan/">LinkedIn</a><a href="https://github.com/Ronak-Mahajan">GitHub</a></div>
+  <p class="colophon">Set in Old Standard TT and Gauge Mono, a subset of IBM Plex Mono.</p>
+</div></footer>
+<div class="head" aria-hidden="true"><i class="head-line"></i><i class="head-ptr l"></i><i class="head-ptr r"></i></div>
+<div class="jaws" aria-hidden="true"><i class="jaw l"></i><i class="jaw r"></i><i class="jaw-fill"></i></div>
+<aside class="readout" aria-label="Instrument readout">
+  <div class="ro-state" aria-hidden="true"><span class="ro-lamp"></span><span class="ro-label">Reading</span><span class="ro-n"></span></div>
+  <div class="ro-val" aria-hidden="true"><span class="ro-val-t"></span></div>
+  <div class="ro-txt" aria-hidden="true"><span class="ro-what"></span><span class="ro-win"></span></div>
+  <button class="ro-more" type="button" aria-expanded="false" aria-controls="ro-sheet">Full reading</button>
+  <div class="ro-step" role="group" aria-label="Readings on this page"><button type="button" data-step="-1" aria-label="Previous reading">←</button><button type="button" data-step="1" aria-label="Next reading">→</button></div>
+  <button class="ro-scheme" type="button" aria-pressed="false"><span data-s="light" aria-hidden="true">Paper</span><i aria-hidden="true"></i><span data-s="dark">Night</span><span class="visually-hidden"> display</span></button>
+  <div class="ro-sheet" id="ro-sheet" role="region" aria-label="Full reading" hidden>
+    <p class="ro-s-val"></p><p class="ro-s-what label"></p><p class="ro-s-win window"></p>
+    <p class="ro-s-lim limit"><span class="label ro-s-kind"></span> <span class="ro-s-limt"></span></p>
+  </div>
+  <span class="visually-hidden" aria-live="polite" data-ro-live></span>
+</aside>
 </body>
 </html>

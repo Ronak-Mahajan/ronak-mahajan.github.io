@@ -4,54 +4,116 @@
   <meta charset="utf-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src https://air-quality-api.open-meteo.com; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Archival Vision &amp; Record Linkage | Ronak Mahajan</title>
   <meta name="description" content="Vision and NLP software for Vanderbilt’s Slave Societies Digital Archive, from bound registers to searchable records.">
-  <meta name="theme-color" content="#fafaf7">
+  <link rel="canonical" href="https://ronak-mahajan.github.io/projects/archival-ml.html">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Archival Vision &amp; Record Linkage | Ronak Mahajan">
   <meta property="og:description" content="Vision and NLP software for Vanderbilt’s Slave Societies Digital Archive, from bound registers to searchable records.">
   <meta property="og:url" content="https://ronak-mahajan.github.io/projects/archival-ml.html">
-  <meta property="og:image" content="https://ronak-mahajan.github.io/media/aether.jpg">
-  <link rel="canonical" href="https://ronak-mahajan.github.io/projects/archival-ml.html">
-  <link rel="icon" href="../media/favicon.png">
-  <link rel="stylesheet" href="../style.css">
-
-  <script defer src="../site.js"></script>
-  <title>Archival Vision &amp; Record Linkage | Ronak Mahajan</title>
+  <meta property="og:site_name" content="Ronak Mahajan">
+  <meta property="og:image" content="https://ronak-mahajan.github.io/media/og-archival-ml.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Archival Vision &amp; Record Linkage: ~750,000 images in the archive corpus. The software was developed to support a corpus of roughly 750,000 archival images.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Archival Vision &amp; Record Linkage | Ronak Mahajan">
+  <meta name="twitter:description" content="Vision and NLP software for Vanderbilt’s Slave Societies Digital Archive, from bound registers to searchable records.">
+  <meta name="twitter:image" content="https://ronak-mahajan.github.io/media/og-archival-ml.png">
+  <meta name="twitter:image:alt" content="Archival Vision &amp; Record Linkage: ~750,000 images in the archive corpus. The software was developed to support a corpus of roughly 750,000 archival images.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b0c0e" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../media/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../media/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../media/apple-touch-icon.png">
+  <link rel="preload" as="font" type="font/woff2" href="../media/old-standard-regular.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="../media/gauge-mono-light.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="../media/gauge-mono-regular.woff2" crossorigin>
+  <link rel="stylesheet" href="../instrument.css?v=inst-3">
+  <link rel="stylesheet" href="../case.css?v=inst-3">
+  <link rel="modulepreload" href="../instrument.js?v=inst-3">
+  <script src="../boot.js?v=inst-3"></script>
+  <script type="module" src="../case.js?v=inst-3"></script>
+  <script defer src="../field-labs.js?v=inst-3"></script>
 </head>
-<body>
+<body class="case">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <div class="wrap nav">
-    <a class="mark" href="../index.html" aria-label="Ronak Mahajan, home"><span class="brand">Ronak Mahajan</span></a>
-    <nav aria-label="Main navigation">
-      <a href="../index.html#work">Work</a>
-      <a href="../index.html#aether">Aether</a>
-      <a href="../index.html#about">About</a>
-    </nav>
+    <a class="mark" href="../index.html" aria-label="Ronak Mahajan, home">Ronak Mahajan</a>
+    <nav aria-label="Main navigation"><a href="../index.html#work">Work</a><a href="../index.html#aether">Aether</a><a href="../index.html#about">About</a></nav>
     <a class="nav-github" href="https://github.com/Ronak-Mahajan">GitHub</a>
   </div>
 </header>
-<main class="wrap case" id="main">
-  <a href="../index.html#archival-ml" class="back text-link">All projects</a>
-  <p class="byline"> Data &amp; ML <span class="case-slash">/</span> Python / Computer vision / NLP</p>
-  <h1>Archival Vision &amp; Record Linkage</h1>
-  <p class="section-lede">Vision and NLP software for Vanderbilt’s Slave Societies Digital Archive, from bound registers to searchable records.</p>
-  <div class="actions">
-    <a class="button primary" href="https://github.com/slavesocieties/ssda-folio-pipeline">Source on GitHub</a>
-
-    <a class="button secondary" href="https://github.com/slavesocieties/ssda-nlp-tools">NLP tools on GitHub</a>
+<main id="main">
+  <header class="case-head">
+    <div class="wrap case-grid">
+      <a class="back" href="../index.html#archival-ml">All projects</a>
+      <p class="case-meta"><span class="label case-no">No. 07</span><span class="byline">Data &amp; ML <span class="slash">/</span> Python / Computer vision / NLP</span></p>
+      <h1 class="plate-title" id="case-title">Archival Vision &amp; Record Linkage</h1>
+      <p class="lead case-lead">Vision and NLP software for Vanderbilt’s Slave Societies Digital Archive, from bound registers to searchable records.</p>
+      <div class="case-measure measure" data-capture>
+        <p class="label case-measures" aria-hidden="true">Measures</p>
+        <p class="fig fig-lg plate-reading"><data class="r" value="750000" data-rest data-what="images in the archive corpus" data-w="The software was developed to support a corpus of roughly 750,000 archival images." data-lim="The source repositories document the vision and NLP stages separately." data-limk="Scope">~750,000</data></p>
+        <p class="what label">images in the archive corpus</p>
+        <p class="window">The software was developed to support a corpus of roughly 750,000 archival images.</p>
+        <p class="limit"><span class="label">Scope</span> The source repositories document the vision and NLP stages separately.</p>
+      </div>
+      <p class="case-actions"><a class="button primary" href="https://github.com/slavesocieties/ssda-folio-pipeline">Source on GitHub</a><a class="button" href="https://github.com/slavesocieties/ssda-nlp-tools">NLP tools on GitHub</a></p>
+    </div>
+  </header>
+  <section class="bench sec" id="bench" aria-label="Lab">
+    <span class="sec-rule" aria-hidden="true"></span>
+    <div class="wrap">
+      <p class="bench-no label" aria-hidden="true"><span>§ 1</span><span>Lab</span></p>
+      <div class="lab" id="project-lab" data-lab="archival-ml"></div>
+    </div>
+  </section>
+  <div class="wrap case-record">
+    <section class="case-sec" id="problem" aria-labelledby="problem-h">
+      <span class="sec-rule" aria-hidden="true"></span>
+      <div class="case-sec-head"><p class="sec-no label">§ 2</p><h2 id="problem-h">Problem</h2></div>
+      <div class="case-text prose"><p>Photographs of bound registers can contain multiple pages, rotation and irregular margins. The archive needs clean page images before it can transcribe them and link information across records.</p></div>
+    </section>
+    <section class="case-sec" id="method" aria-labelledby="method-h">
+      <span class="sec-rule" aria-hidden="true"></span>
+      <div class="case-sec-head"><p class="sec-no label">§ 3</p><h2 id="method-h">Implementation</h2></div>
+      <div class="case-text prose"><p>The Folio Processor produces individual, upright crops. It can run as a local app or in batches. The companion NLP repository covers downstream extraction and record linkage.</p></div>
+    </section>
+    <section class="case-sec" id="results" aria-labelledby="results-h">
+      <span class="sec-rule" aria-hidden="true"></span>
+      <div class="case-sec-head"><p class="sec-no label">§ 4</p><h2 id="results-h">Results</h2></div>
+      <div class="case-text prose"><p>The software was developed to support a corpus of roughly 750,000 archival images. The source repositories document the vision and NLP stages separately.</p></div>
+    </section>
   </div>
-  <div class="case-metric"><strong>~750,000</strong><span class="mono">images in the archive corpus</span></div>
-  <div id="project-lab"></div><script defer src="../field-labs.js"></script>
-
-  <div class="case-body">
-    <section><h2>Problem</h2><p>Photographs of bound registers can contain multiple pages, rotation and irregular margins. The archive needs clean page images before it can transcribe them and link information across records.</p></section><section><h2>Implementation</h2><p>The Folio Processor produces individual, upright crops. It can run as a local app or in batches. The companion NLP repository covers downstream extraction and record linkage.</p></section><section><h2>Results</h2><p>The software was developed to support a corpus of roughly 750,000 archival images. The source repositories document the vision and NLP stages separately.</p></section>
+  <div class="wrap case-pager">
+    <nav class="pager" aria-label="More projects">
+      <a class="pager-prev" href="./prediction-markets-lab.html"><span class="label">← Previous · 06</span><span class="pager-title">Prediction Markets Lab</span><span class="claim">An append-only archive of four venues supports replayable tests of inconsistent prices and fee-adjusted opportunities.</span></a>
+      <a class="pager-next" href="./climate-harbor.html"><span class="label">Next · 08 →</span><span class="pager-title">Climate Harbor</span><span class="claim">A multilingual climate platform for exploring weather layers, live air quality, UV and emissions.</span></a>
+    </nav>
   </div>
-
 </main>
 <footer class="footer"><div class="wrap footer-inner">
-    <span>Ronak Mahajan</span>
-    <div class="footer-links"><a href="https://www.linkedin.com/in/ronak-mahajan/">LinkedIn</a><a href="https://github.com/Ronak-Mahajan">GitHub</a></div></div></footer>
+  <p class="footer-name">Ronak Mahajan</p>
+  <div class="footer-links"><a href="https://www.linkedin.com/in/ronak-mahajan/">LinkedIn</a><a href="https://github.com/Ronak-Mahajan">GitHub</a></div>
+  <p class="colophon">Set in Old Standard TT and Gauge Mono, a subset of IBM Plex Mono.</p>
+</div></footer>
+<div class="head" aria-hidden="true"><i class="head-line"></i><i class="head-ptr l"></i><i class="head-ptr r"></i></div>
+<div class="jaws" aria-hidden="true"><i class="jaw l"></i><i class="jaw r"></i><i class="jaw-fill"></i></div>
+<aside class="readout" aria-label="Instrument readout">
+  <div class="ro-state" aria-hidden="true"><span class="ro-lamp"></span><span class="ro-label">Reading</span><span class="ro-n"></span></div>
+  <div class="ro-val" aria-hidden="true"><span class="ro-val-t"></span></div>
+  <div class="ro-txt" aria-hidden="true"><span class="ro-what"></span><span class="ro-win"></span></div>
+  <button class="ro-more" type="button" aria-expanded="false" aria-controls="ro-sheet">Full reading</button>
+  <div class="ro-step" role="group" aria-label="Readings on this page"><button type="button" data-step="-1" aria-label="Previous reading">←</button><button type="button" data-step="1" aria-label="Next reading">→</button></div>
+  <button class="ro-scheme" type="button" aria-pressed="false"><span data-s="light" aria-hidden="true">Paper</span><i aria-hidden="true"></i><span data-s="dark">Night</span><span class="visually-hidden"> display</span></button>
+  <div class="ro-sheet" id="ro-sheet" role="region" aria-label="Full reading" hidden>
+    <p class="ro-s-val"></p><p class="ro-s-what label"></p><p class="ro-s-win window"></p>
+    <p class="ro-s-lim limit"><span class="label ro-s-kind"></span> <span class="ro-s-limt"></span></p>
+  </div>
+  <span class="visually-hidden" aria-live="polite" data-ro-live></span>
+</aside>
 </body>
 </html>

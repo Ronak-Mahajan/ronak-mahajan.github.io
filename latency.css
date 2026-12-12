@@ -1,0 +1,23 @@
+/* latency.css (token inst-3): the latency figure (home § 2, hft-lob). Loaded by index.html and
+   projects/hft-lob.html; its behaviour is inst-latency.js. */
+.latency { --lab: 3.5rem; --val: 6rem; --g: var(--s4); position: relative; padding: clamp(1.1rem, 2.2vw, 2rem); background: var(--paper-2); }
+.latency > figcaption { margin: 0 0 var(--s5); font-style: normal; }
+.lat-plot { position: relative; outline-offset: 6px; }
+.timing { display: grid; grid-template-columns: var(--lab) minmax(0, 1fr) var(--val); align-items: center; column-gap: var(--g); height: 2.75rem; }
+.timing > .label { color: var(--ink-2); transition: color var(--t1) linear; }
+.timing .bar { display: block; width: var(--w); height: 6px; background: var(--ink); transition: background-color var(--t1) linear; }
+.timing strong { justify-self: end; font: 400 var(--fs-cell)/1 var(--mono); color: var(--ink); white-space: nowrap; }
+.timing.on > .label { color: var(--ink); }
+.xhair { position: absolute; top: -.5rem; bottom: -.5rem; left: 0; width: 1px; background: var(--hair); opacity: 0; pointer-events: none; transition: opacity var(--t1) linear, transform var(--t2) var(--e-detent); }
+.latency.reading .xhair { opacity: 1; }
+.axis { position: relative; height: 2.6rem; margin: var(--s2) calc(var(--val) + var(--g)) 0 calc(var(--lab) + var(--g)); border-top: 1px solid var(--rule-strong); font: 400 var(--fs-label)/1 var(--mono); color: var(--ink-2); }
+.axis span { position: absolute; left: var(--at); top: .55rem; transform: translateX(-50%); white-space: nowrap; }
+.axis span::before { content: ""; position: absolute; left: 50%; top: calc(-.55rem - 1px); width: 1px; height: 5px; background: var(--rule-strong); }
+.axis span:first-child { transform: none; }
+.axis span:first-child::before { left: 0; }
+.axis .end { transform: none; }
+.axis .end::before { left: auto; right: 0; height: 7px; background: var(--ink); }
+.latency > .window { margin-top: var(--s5); }
+
+@media (max-width: 47.99rem) { .latency { --lab: 2.9rem; --val: 4.75rem; --g: var(--s3); } }
+@media (forced-colors: active) { .timing .bar { forced-color-adjust: none; background: CanvasText; } }

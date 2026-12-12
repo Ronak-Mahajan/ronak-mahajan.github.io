@@ -20,7 +20,7 @@ jobs:
 
           ROOT = "https://ronak-mahajan.github.io/"
           HOST = urlsplit(ROOT).netloc
-          ROUTES = ("", "aether.html", *(f"projects/{name}.html" for name in (
+          ROUTES = ("", "aether.html", "404.html", *(f"projects/{name}.html" for name in (
               "archival-ml", "climate-harbor", "crypto-microstructure", "hft-lob",
               "hft-market-maker", "neural-options-lab", "prediction-markets-lab", "raft-exchange",
           )))

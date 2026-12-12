@@ -1,0 +1,48 @@
+/* 404.css (v2): an address with nothing at it. The instrument looks, closes its jaws on an
+   empty slot, finds nothing between them, and opens again to Held. No figure is invented:
+   the slot stays empty, and the dock reads "Held · no reading". */
+.nf-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col-gap); align-content: start; min-height: calc(100vh - var(--top-h) - var(--dock-h) - 12rem); padding-block: clamp(2rem, 6vw, 5.5rem) var(--s6); }
+.nf-no { grid-column: 1 / -1; }
+
+/* The empty slot: a ruled baseline and a pair of jaws, drawn at the size of a display figure. */
+.nf-slot { --gap: 5.5rem; --open: 14rem; grid-column: 1 / -1; position: relative; height: calc(var(--fs-fig-lg) * 1.5); margin-block: var(--s5) var(--s6); }
+.nf-base { position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--ink); }
+.nf-jaw { position: absolute; top: 0; bottom: var(--s3); left: calc(var(--open) / 2); width: 8px; border-block: 2px solid var(--hair); }
+.nf-jaw.nf-l { border-left: 2px solid var(--hair); translate: calc(var(--gap) / -2 - 8px) 0; }
+.nf-jaw.nf-r { border-right: 2px solid var(--hair); translate: calc(var(--gap) / 2) 0; }
+.nf-fill { position: absolute; top: 0; bottom: var(--s3); left: calc(var(--open) / 2 - var(--gap) / 2); width: var(--gap); background: var(--wash); }
+/* Held: the jaws sit 14 px open and dim, the way the dock's lamp does. */
+.nf-slot .nf-jaw, .nf-slot .nf-fill { opacity: .45; }
+.nf-slot .nf-jaw.nf-l { translate: calc(var(--gap) / -2 - 8px - 14px) 0; }
+.nf-slot .nf-jaw.nf-r { translate: calc(var(--gap) / 2 + 14px) 0; }
+.nf-slot .nf-fill { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  html.inst:not(.calm) .nf-jaw.nf-l { animation: nf-l 1500ms var(--e-mech) 300ms both; }
+  html.inst:not(.calm) .nf-jaw.nf-r { animation: nf-r 1500ms var(--e-mech) 300ms both; }
+  html.inst:not(.calm) .nf-fill { animation: nf-fill 1500ms linear 300ms both; }
+}
+/* travel in from wide open (0–36%), seat on the empty slot (36–48%), hold, open to Held (76–88%). */
+@keyframes nf-l {
+  0% { translate: calc(var(--open) / -2) 0; opacity: 1; }
+  36% { translate: calc(var(--gap) / -2 - 8px) 0; opacity: 1; }
+  76% { translate: calc(var(--gap) / -2 - 8px) 0; opacity: 1; animation-timing-function: var(--e-snap); }
+  88%, 100% { translate: calc(var(--gap) / -2 - 8px - 14px) 0; opacity: .45; }
+}
+@keyframes nf-r {
+  0% { translate: calc(var(--open) / 2) 0; opacity: 1; }
+  36% { translate: calc(var(--gap) / 2) 0; opacity: 1; }
+  76% { translate: calc(var(--gap) / 2) 0; opacity: 1; animation-timing-function: var(--e-snap); }
+  88%, 100% { translate: calc(var(--gap) / 2 + 14px) 0; opacity: .45; }
+}
+@keyframes nf-fill { 0%, 36% { opacity: 0; } 40%, 76% { opacity: 1; } 84%, 100% { opacity: 0; } }
+
+.nf-says { grid-column: 1 / span 9; display: grid; gap: var(--s4); }
+.nf-says h1 { font-size: var(--fs-h1); line-height: .95; letter-spacing: -.025em; }
+.nf-says .window { font-size: var(--fs-lead); line-height: 1.25; max-width: 30ch; }
+.nf-links { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0 var(--s6); margin-top: var(--s6); padding-top: var(--s3); border-top: 1px solid var(--rule); }
+@media (max-width: 47.99rem) {
+  .nf-slot { --gap: 4rem; --open: 9rem; }
+  .nf-says { grid-column: 1 / -1; }
+  .nf-links { flex-direction: column; gap: 0; }
+}
+@media (forced-colors: active) { .nf-jaw { forced-color-adjust: none; border-color: Highlight; } .nf-fill { display: none; } .nf-base { background: CanvasText; } }

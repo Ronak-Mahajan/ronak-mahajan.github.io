@@ -1,0 +1,24 @@
+/* film.css (token inst-3): films and loop plates share one control grammar in the plate head
+   ("○ Play · Captions · Full screen"); aether films add a seek slider under the plate.
+   Loaded by index.html and aether.html. The controls exist only when inst-film.js runs. */
+.plate-frame > video { display: block; width: 100%; height: auto; object-fit: cover; background: var(--plate); }
+.plate-head { align-items: baseline; }
+.film-ctl { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 var(--s4); margin-left: auto; }
+.film-btn { display: inline-flex; align-items: center; gap: .5em; min-height: 44px; margin-block: -14px; padding: 0; border: 0; background: none; cursor: pointer; font: 400 var(--fs-label)/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: inherit; white-space: nowrap; text-decoration: underline 1px transparent; text-underline-offset: .35em; }
+.film-btn[aria-pressed]::before { content: ""; width: 7px; height: 7px; border: 1px solid currentColor; border-radius: 50%; }
+.film-btn[aria-pressed="true"]::before { background: var(--hair); border-color: var(--hair); }
+@media (hover: hover) { .film-btn:hover { text-decoration-color: currentColor; } }
+.plate-frame video[data-film]:not([controls]) { cursor: pointer; }
+@media (max-width: 47.99rem) {
+  .plate-head:has(.film-ctl) { flex-wrap: wrap; row-gap: 0; }
+  .plate-head:has(.plate-what + .film-ctl) .plate-what { flex-basis: 100%; text-align: left; }
+  .plate-what + .film-ctl { flex-basis: 100%; justify-content: flex-start; margin-left: 0; margin-top: var(--s2); }
+}
+@media (max-width: 22rem) { .film-ctl { gap: 0 var(--s3); } .film-btn { letter-spacing: .04em; } }
+/* Seek: a hairline the width of the plate with a blade thumb, and the time in mono. */
+.film-seek { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: var(--s4); margin-top: var(--s1); }
+.film-seek input[type="range"] { height: 32px; }
+.film-seek input[type="range"]::-webkit-slider-runnable-track { height: 1px; background: linear-gradient(90deg, var(--hair) calc(var(--p, 0) * 100%), var(--rule-strong) 0); }
+.film-seek input[type="range"]::-moz-range-track { height: 1px; background: var(--rule-strong); }
+.film-seek input[type="range"]::-moz-range-progress { height: 1px; background: var(--hair); }
+.film-time { font: 400 var(--fs-label)/1 var(--mono); letter-spacing: .04em; color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }

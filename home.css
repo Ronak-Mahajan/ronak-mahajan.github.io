@@ -1,0 +1,219 @@
+/* home.css (v2): the home page only. Tokens, type roles and the instrument are in instrument.css. */
+
+/* ── Hero: name → says → measures → Fig. 1 ─────────────────────────────────────────── */
+.hero { padding-top: clamp(1.75rem, 3.2vw, 3.25rem); }
+.hero-name { container-type: inline-size; position: relative; }
+.name { font-size: calc(100cqi / 6.32); line-height: .84; letter-spacing: -.035em; white-space: nowrap; margin-left: -.045em; padding-bottom: .06em; }
+.hero-says { margin-top: clamp(1rem, 1.6vw, 1.5rem); align-items: baseline; }
+/* Two edges: column 1 for labels and numbers, column 3 for all reading text. */
+.says-label { grid-column: 1 / span 2; }
+.hero-says .lead { grid-column: 3 / span 7; max-width: 44ch; }
+.hero-measures { margin-top: clamp(1.25rem, 2.2vw, 2rem); }
+.measures-label { margin-bottom: var(--s3); }
+.measures { position: relative; row-gap: var(--s5); padding-top: var(--s4); }
+.measures::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--ink); }
+.measures > .measure { grid-column: span 3; position: relative; }
+.measures > .measure + .measure::before { content: ""; position: absolute; top: calc(-1 * var(--s4)); bottom: 0; left: calc(var(--col-gap) / -2); width: 1px; background: var(--rule); }
+.measure .what { margin-top: var(--s1); }
+/* The rest reading is the one display figure; windows are set smaller so the first screen is
+   mostly figures and claims, not italic. */
+.measures > .measure:first-child .fig { font-size: var(--fs-fig-lg); }
+.hero .measure .window, .hero .measure .limit { font-size: 1rem; line-height: 1.4; }
+@supports (grid-template-rows: subgrid) {
+  /* The measures share a subgrid: figures share a foot, labels and windows share a top. */
+  .measures { grid-auto-rows: auto; row-gap: 0; }
+  .measures > .measure { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: var(--s2); align-content: start; }
+  .measures > .measure > .fig { align-self: end; margin-bottom: 0; }
+  .measures > .measure > .window { margin-top: 0; }
+}
+.hero-fig { margin-top: clamp(1.5rem, 2.4vw, 2.25rem); row-gap: var(--s6); align-items: start; }
+.hero-fig .plate { grid-column: 1 / span 8; }
+.hero-building { grid-column: 9 / -1; padding-top: calc(var(--fs-label) * 1.35 + var(--s3)); }
+.hero-building p { max-width: 36ch; }
+.hero-building .text-link { margin-top: var(--s4); }
+@media (min-width: 80rem) {
+  @supports (grid-template-rows: subgrid) {
+    /* The plate stands alone in columns 1–8; its caption and the "building" note share the right
+       column, the note level with the plate's top and the caption with its foot. */
+    .hero-fig { grid-template-rows: auto auto auto; row-gap: 0; }
+    .hero-fig .plate { grid-column: 1 / -1; grid-row: 1 / span 3; display: grid; grid-template-columns: subgrid; grid-template-rows: subgrid; }
+    .hero-fig .plate > .plate-head { grid-column: 1 / span 8; grid-row: 1; }
+    .hero-fig .plate > .plate-frame { grid-column: 1 / span 8; grid-row: 2 / span 2; align-self: start; }
+    .hero-fig .plate > figcaption { grid-column: 9 / -1; grid-row: 3; align-self: end; margin-top: var(--s5); padding-top: var(--s3); border-top: 1px solid var(--rule); }
+    .hero-building { grid-column: 9 / -1; grid-row: 2; align-self: start; padding-top: 0; }
+  }
+}
+
+/* ── Sections ─────────────────────────────────────────────────────────────────────── */
+/* Chapter heads: a scale that answers the name. */
+.sec-head h2 { font-size: clamp(3rem, 7.5vw, 8rem); line-height: .92; letter-spacing: -.04em; }
+.sec-lede { grid-column: 3 / span 6; font-size: clamp(1.1875rem, 1rem + .5vw, 1.4375rem); line-height: 1.48; max-width: 40ch; }
+/* §3 and §4 step down: there the rows and the prose are the content, not the heading. */
+.work .sec-head h2, .about .sec-head h2 { font-size: var(--fs-h2); line-height: .98; letter-spacing: -.032em; }
+/* §1 and §2: the lede is the window of the section's key reading, which stands at display size
+   in the right half of the page (the figures are the section's subject). */
+.ae-body > .sec-lede, .nasdaq-body > .sec-lede { grid-column: 3 / span 5; grid-row: 1; }
+.sec-key { grid-column: 9 / -1; grid-row: 1; align-self: start; display: grid; gap: var(--s5); padding: var(--s1) 0 0 var(--col-gap); border-left: 1px solid var(--rule); container-type: inline-size; }
+.sec-key .fig-lg { font-size: min(var(--fs-fig-lg), 14.5cqi); }
+.sec-key .what { margin-top: var(--s2); color: var(--ink); }
+.ae-body, .nasdaq-body { row-gap: var(--s6); }
+.ae-tabs { grid-column: 3 / -1; display: grid; gap: var(--s5); margin-top: var(--s2); }
+.ae-panel { max-width: 46rem; }
+.ae-panel h3 { margin-bottom: var(--s3); }
+.ae-panel p { max-width: 58ch; }
+@supports selector(:has(*)) {
+  .ae-panels { display: grid; }
+  .ae-panels > .ae-panel { grid-area: 1 / 1; visibility: hidden; }
+  .ae-tabs:has(#t-precision:checked) #panel-precision,
+  .ae-tabs:has(#t-catalog:checked) #panel-catalog,
+  .ae-tabs:has(#t-graphics:checked) #panel-graphics { visibility: visible; }
+}
+@supports not selector(:has(*)) {
+  .ae-seg { display: none; }
+  .ae-panels { display: grid; gap: var(--s6); }
+}
+.ae-plate { grid-column: 3 / -1; margin-top: var(--s3); }
+.ae-more, .nasdaq-more { grid-column: 3 / -1; }
+.latency { grid-column: 3 / -1; }
+
+/* ── Selected work ───────────────────────────────────────────────────────────────── */
+.work-controls { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col-gap); row-gap: var(--s4); align-items: center; margin-bottom: var(--s5); }
+.work-filter { grid-column: 3 / span 7; }
+.views { grid-column: 10 / -1; justify-self: end; }
+.work-controls legend { line-height: 44px; }
+@supports not selector(:has(*)) { .work-controls { display: none; } }
+.rows { border-bottom: 1px solid var(--rule); counter-reset: none; }
+.row {
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col-gap); row-gap: var(--s3);
+  position: relative; margin-inline: calc(var(--gut) * -1); padding: var(--s6) var(--gut);
+  transition: background-color var(--t1) linear;
+}
+.row::before { content: ""; position: absolute; left: var(--gut); right: var(--gut); top: 0; height: 1px; background: var(--rule); }
+.row > * { min-width: 0; }
+.row-no { grid-column: 1 / span 2; grid-row: 1 / span 2; padding-top: .55rem; transition: color var(--t1) linear; }
+.row-says { grid-column: 3 / span 3; grid-row: 1; }
+.row-says h3 { margin-bottom: var(--s3); }
+.row-link { text-decoration: none; background: linear-gradient(currentColor, currentColor) left 100% / 0 1px no-repeat; padding-bottom: .06em; transition: background-size var(--t2) var(--e-snap), color var(--t1) linear; }
+.row-says .claim { max-width: 40ch; }
+.row-measure { grid-column: 6 / span 3; grid-row: 1 / span 2; display: grid; align-content: start; gap: var(--s2); }
+.row-qual { grid-column: 9 / -1; grid-row: 1 / span 2; display: grid; align-content: start; gap: var(--s3); padding-top: .35rem; }
+.row-cta { grid-column: 3 / span 3; grid-row: 2; align-self: end; }
+@media (hover: hover) {
+  .row:hover { background: var(--paper-2); }
+  .row:hover .row-no { color: var(--hair-ink); }
+  .row:hover .row-link { background-size: 100% 1px; color: var(--ink); }
+}
+.row:focus-within { background: var(--paper-2); }
+.row:focus-within .row-no { color: var(--hair-ink); }
+
+/* Filters and the Index view: CSS radios with :has(); switching is instant. */
+.work:has(#f-systems:checked) .row:not([data-cat="systems"]),
+.work:has(#f-quant:checked) .row:not([data-cat="quant"]),
+.work:has(#f-data:checked) .row:not([data-cat="data"]) { display: none; }
+/* Index view: a dense ledger, one 56 px line per project (all eight fit one screen). The window
+   is cut to one line here (it is whole in the page source and in the dock); a limit is marked ■. */
+.work:has(#v-index:checked) .row { grid-template-rows: 3.5rem; align-items: center; row-gap: 0; padding-block: 0; }
+.work:has(#v-index:checked) :is(.row .claim, .row-cta, .row .limit) { display: none; }
+.work:has(#v-index:checked) .row-no { grid-row: 1; padding-top: 0; }
+.work:has(#v-index:checked) .row-says { grid-column: 2 / span 4; grid-row: 1; min-width: 0; }
+.work:has(#v-index:checked) .row-says h3 { margin: 0; font-size: clamp(1.2rem, 1.6vw, 1.5rem); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.work:has(#v-index:checked) .row-measure { grid-column: 6 / span 3; grid-row: 1; display: flex; align-items: baseline; gap: var(--s3); min-width: 0; }
+.work:has(#v-index:checked) .row-fig { font-size: clamp(1.25rem, 1.7vw, 1.6rem); }
+.work:has(#v-index:checked) .row-measure .what { margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.work:has(#v-index:checked) .row-qual { grid-column: 9 / -1; grid-row: 1; display: flex; align-items: center; gap: var(--s3); padding-top: 0; min-width: 0; }
+.work:has(#v-index:checked) .row-qual .window { font-size: 1rem; max-width: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.work:has(#v-index:checked) .row-qual:has(.limit)::after { content: ""; flex: none; width: 6px; height: 6px; background: var(--hair-ink); }
+
+.about-copy { grid-column: 3 / span 7; max-width: 62ch; }
+.about-copy p + p { margin-top: .9em; }
+
+/* ── Tablet ──────────────────────────────────────────────────────────────────────── */
+@media (max-width: 71.99rem) {
+  .hero-says .lead { grid-column: 3 / -1; }
+  .measures > .measure { grid-column: span 6; }
+  .measures > .measure:nth-child(3)::before { display: none; }
+  .measures > .measure:nth-child(n + 3) { padding-top: var(--s4); margin-top: var(--s5); border-top: 1px solid var(--rule); }
+  .hero-fig .plate, .hero-building { grid-column: 1 / -1; }
+  .work-filter, .views { grid-column: 1 / -1; justify-self: start; }
+  .hero-building { padding-top: 0; }
+  .sec-lede, .ae-body > .sec-lede, .nasdaq-body > .sec-lede, .ae-tabs, .ae-plate, .ae-more, .nasdaq-more, .latency, .about-copy { grid-column: 1 / -1; }
+  .sec-key { grid-column: 1 / -1; grid-row: auto; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--col-gap); padding: var(--s4) 0 0; border-left: 0; border-top: 1px solid var(--rule); }
+  .sec-key .fig-lg { font-size: min(var(--fs-fig-lg), 9cqi); }
+  .row-no { grid-row: 1; }
+  .row-no { grid-column: 1 / span 2; }
+  .row-says { grid-column: 3 / -1; }
+  .row-measure { grid-column: 3 / span 4; grid-row: 2; }
+  .row-qual { grid-column: 7 / -1; grid-row: 2; }
+  .row-cta { grid-column: 3 / -1; grid-row: 3; }
+  .work:has(#v-index:checked) .row { grid-template-rows: auto auto; padding-block: var(--s3); row-gap: var(--s1); }
+  .work:has(#v-index:checked) .row-says { grid-column: 2 / span 6; }
+  .work:has(#v-index:checked) .row-measure { grid-column: 8 / -1; grid-row: 1; }
+  .work:has(#v-index:checked) .row-qual { grid-column: 2 / -1; grid-row: 2; }
+}
+
+/* ── Phone ───────────────────────────────────────────────────────────────────────── */
+@media (max-width: 47.99rem) {
+  .name { font-size: calc(100cqi / 3.44); white-space: normal; overflow-wrap: anywhere; }
+  .hero .measure .fig { white-space: normal; overflow-wrap: anywhere; }
+  .measures > .measure:first-child .fig { font-size: min(var(--fs-fig-lg), 9.5vw); }
+  .name span { display: block; }
+  .says-label { display: none; }
+  .hero-says .lead { grid-column: 1 / -1; }
+  .measures { column-gap: var(--s4); }
+  .measures > .measure + .measure::before { left: calc(var(--s4) / -2); }
+  .hero .measure .fig { font-size: min(var(--fs-fig), 6.1vw); }
+  .row { display: flex; flex-direction: column; gap: var(--s2); padding-block: var(--s5); }
+  .row-says { display: contents; }
+  .row-no { order: 0; padding: 0; }
+  .row-says h3 { order: 1; margin: 0; }
+  .row-measure { order: 2; margin-top: var(--s2); }
+  .row-says .claim { order: 3; }
+  .row-qual { order: 4; padding-top: 0; }
+  .row-cta { order: 5; align-self: flex-start; }
+  .work:has(#v-index:checked) .row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: auto auto; column-gap: var(--s3); row-gap: var(--s1); padding-block: var(--s3); }
+  .work:has(#v-index:checked) .row-says { grid-column: 2; }
+  .work:has(#v-index:checked) .row-measure .what { display: none; }
+  .work:has(#v-index:checked) .row-no { grid-column: 1; }
+  .work:has(#v-index:checked) .row-says h3 { grid-column: 2; grid-row: 1; font-size: 1.3rem; }
+  .work:has(#v-index:checked) .row-measure { grid-column: 3; grid-row: 1; margin: 0; }
+  .work:has(#v-index:checked) .row-fig { font-size: 1.25rem; }
+  .work:has(#v-index:checked) .row-qual { grid-column: 2 / -1; grid-row: 2; }
+  .work-controls { display: grid; grid-template-columns: 1fr; }
+  .ae-seg { grid-template-columns: 1fr; }
+  .ae-seg label { justify-content: flex-start; padding-inline: .95rem; }
+}
+
+/* ── Calibration (home, once per session; moved from instrument.css; behaviour in inst-calibrate.js) ── */
+html.calibrating .top::after { transform: scaleX(0); animation: failsafe-none 1ms 1600ms forwards; }
+html.calibrating.inst .top::after { animation: draw-x var(--t3) var(--e-mech) both; }
+html.calibrating.inst .readout { transform: translateY(100%); }
+html.calibrating .name:not(.name-ink) { color: transparent; -webkit-text-stroke: 1px var(--ink); animation: name-failsafe 1ms 2000ms forwards; }
+/* The solid copy the calibration unclips, in step with the line (instrument.js). */
+.name-ink { position: absolute; top: 0; left: 0; right: 0; pointer-events: none; user-select: none; clip-path: inset(0 0 100% 0); }
+html:not(.calibrating) .name-ink { display: none; }
+@keyframes name-failsafe { to { color: var(--ink); -webkit-text-stroke-color: transparent; } }
+html.calibrating .r:not(.inked), html.calibrating .r:not(.inked) .unit { color: var(--tick); }
+html.calibrating .r { transition: color var(--t2) linear; }
+html.calibrating .head-line { opacity: 1; }
+html.calibrating .head-ptr { opacity: 0; }
+html.calibrating .head.powered .head-ptr { opacity: 1; }
+html.calibrating.inst .ro-lamp { background: var(--tick); }
+@keyframes draw-x { from { transform: scaleX(0); } to { transform: none; } }
+@keyframes failsafe-none { to { transform: none; } }
+
+
+/* ── The record: every reading on the page, in order, as a printed tape ───────────── */
+.tape { margin-top: var(--space); }
+.tape-inner { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col-gap); row-gap: var(--s3); padding-top: var(--s4); border-top: 1px solid var(--rule); }
+.tape-inner > .label { grid-column: 1 / span 2; padding-top: 1.05rem; }
+.tape-list { grid-column: 3 / -1; display: flex; flex-wrap: wrap; }
+.tape-list li { position: relative; }
+.tape-list a { display: inline-flex; align-items: flex-end; min-height: 2.75rem; padding: .9rem 1.05rem 0 .55rem; font: 400 var(--fs-cell)/1 var(--mono); font-variant-numeric: lining-nums tabular-nums slashed-zero; letter-spacing: -.01em; white-space: nowrap; color: var(--ink-2); text-decoration: none; }
+/* Each entry hangs from a tick, like marks on a scale. */
+.tape-list a::before { content: ""; position: absolute; left: 0; top: 0; width: 1px; height: 1.6rem; background: var(--rule-strong); transition: background-color var(--t1) linear, height var(--t2) var(--e-snap); }
+@media (hover: hover) { .tape-list a:hover { color: var(--ink); } .tape-list a:hover::before { background: var(--ink); } }
+.tape-list a.on { color: var(--ink); }
+.tape-list a.on::before { background: var(--hair); height: 2.2rem; }
+body:has(.tape) .footer { margin-top: var(--s7); }
+@media (max-width: 71.99rem) { .tape-inner > .label, .tape-list { grid-column: 1 / -1; } .tape-inner > .label { padding-top: 0; } }
+@media (max-width: 47.99rem) { .tape-list a { padding-inline: .45rem .7rem; } }

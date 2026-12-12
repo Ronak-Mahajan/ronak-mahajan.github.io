@@ -1,0 +1,245 @@
+/* aether.css (v2): the Aether Engine page only. Tokens, type roles, plates, callouts, the
+   bench and the instrument are in instrument.css; this sheet only places them.
+   1 head and measures · 2 the film band · 3 the side plate · 4 sections · 5 proof table and
+   tolerance gauges · 6 the precision bench · 7 galaxy to Moon · 8 responsive */
+
+/* ── 1. Head: back, byline, title, lead, then the four measures ──────────────────── */
+.ae-head { padding-top: clamp(1rem, 1.6vw, 1.5rem); }
+.ae-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 var(--s6); }
+.ae-meta .back { margin-left: -.1rem; }
+.ae-title { font-size: var(--fs-ae); line-height: .9; letter-spacing: -.03em; margin: clamp(.5rem, 1.6vw, 1.5rem) 0 0 -.05em; padding-bottom: .04em; }
+.ae-says { margin-top: clamp(1.25rem, 2.2vw, 2rem); }
+.ae-says .lead { grid-column: 1 / span 8; max-width: 46ch; }
+
+.ae-measures { margin-top: clamp(1.75rem, 3vw, 2.75rem); row-gap: var(--s5); }
+.measures-label { grid-column: 1 / -1; margin-bottom: calc(var(--s5) * -1 + var(--s3)); }
+.ae-dl { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col-gap); row-gap: var(--s5); position: relative; padding-top: var(--s4); }
+@supports (grid-template-columns: subgrid) { .ae-dl { grid-template-columns: subgrid; } }
+.ae-dl::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--ink); }
+.ae-dl > .measure { grid-column: span 3; position: relative; }
+.ae-dl > .measure + .measure::before { content: ""; position: absolute; top: calc(-1 * var(--s4)); bottom: 0; left: calc(var(--col-gap) / -2); width: 1px; background: var(--rule); }
+.ae-dl dd { order: -1; margin: 0 0 var(--s1); }
+/* A window that covers several figures is bracketed across them: a dimension line, not a rule. */
+.ae-win { position: relative; padding-top: var(--s4); display: grid; align-content: start; gap: var(--s3); }
+.ae-win::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 7px; border: 1px solid var(--rule-strong); border-bottom: 0; }
+.ae-win-cat { grid-column: 1 / span 9; }
+.ae-win-cat .window, .ae-win-cat .limit { max-width: 62ch; }
+.ae-win-wide { grid-column: 10 / -1; }
+
+/* ── 2. Fig. 1: the one-minute film, full-bleed on a plate band ──────────────────── */
+.plate-film { margin-top: clamp(3rem, 6vw, 5rem); }
+.film-band { background: var(--plate); color: var(--on-plate); padding-top: var(--s3); }
+.film-band .plate-head { padding-bottom: var(--s3); }
+.film-band .plate-head .label { color: color-mix(in srgb, var(--on-plate) 78%, transparent); }
+.film-band .film-ctl { color: var(--on-plate); }
+.film-band .film-time { color: color-mix(in srgb, var(--on-plate) 78%, transparent); }
+.film-band .film-seek input[type="range"]::-webkit-slider-runnable-track { background: linear-gradient(90deg, var(--hair) calc(var(--p, 0) * 100%), color-mix(in srgb, var(--on-plate) 45%, transparent) 0); }
+.film-band .film-seek { padding-bottom: var(--s2); }
+.plate-film .plate-frame { width: min(100%, 1920px, calc((100vh - var(--dock-h) - 5.5rem) * 16 / 9)); margin-inline: auto; }
+@supports (height: 100svh) { .plate-film .plate-frame { width: min(100%, 1920px, calc((100svh - var(--dock-h) - 5.5rem) * 16 / 9)); } }
+.plate-film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--plate); }
+.film-cap { margin-top: var(--s4); }
+.plate .film-cap { max-width: none; margin-top: var(--s4); }
+.film-cap > .film-cap-text { grid-column: 3 / span 7; margin-top: 0; }
+.plate-film figcaption a, .plate-film details a { color: var(--ink); }
+
+/* ── 3. Fig. 2: the Kerr plate, with its notes in the margin ─────────────────────── */
+.ae-side { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col-gap); row-gap: var(--s3); margin-top: var(--space); }
+.ae-side > .plate-head { grid-column: 3 / -1; padding-bottom: 0; }
+.ae-side > .plate-frame { grid-column: 3 / -1; }
+.plate .ae-side-notes { margin-top: 0; max-width: none; font-style: normal; }
+/* Two plate sizes only: films wide, stills (Fig. 2, 3, 5, 6) on cols 3–12 with notes and caption beneath. */
+.ae-side-notes { grid-column: 3 / span 6; align-self: start; display: grid; justify-items: start; gap: var(--s3); }
+.ae-side-notes .caption { margin-top: 0; max-width: 66ch; }
+.callout-toggle { margin-top: var(--s2); padding: 0; border: 0; background: none; cursor: pointer; }
+.callout-toggle::before { content: ""; width: 9px; height: 9px; border: 1px solid currentColor; border-radius: 50%; }
+.callout-toggle[aria-pressed="true"]::before { background: var(--hair); border-color: var(--hair); }
+.ae-side-notes .callout-toggle { margin-top: 0; }
+
+/* ── 4. Sections: heading in columns 3–12, prose in 3–8, plates in 3–12 ──────────── */
+main > .sec:not(.bench) { margin-top: clamp(3.5rem, 7vw, 6rem); }
+.ae-body { row-gap: var(--s6); }
+.ae-body > * { grid-column: 3 / span 6; }
+.ae-body > .ae-plate, .ae-body > .ae-table, .ae-body > .g2m-credits-wrap { grid-column: 3 / -1; }
+.ae-lede { font-size: clamp(1.1875rem, 1rem + .5vw, 1.4375rem); line-height: 1.48; max-width: 46ch; }
+.ae-body .prose p { max-width: 62ch; }
+.ae-note { margin-top: var(--s4); color: var(--ink-2); }
+.prose .limit { margin-top: var(--s4); max-width: 52ch; }
+.ae-plate { margin-top: var(--s2); }
+.proof-note, .ae-cie { font-style: italic; font-size: var(--fs-caption); line-height: 1.45; color: var(--ink-2); max-width: 66ch; }
+.ae-cie a { color: var(--ink); }
+
+/* §4–§11: shorter chapters as notes, two to a row, on the page's grid. */
+.ae-notes-band { margin-top: clamp(3.5rem, 7vw, 6rem); }
+.ae-notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s8) var(--col-gap); }
+.ae-note { position: relative; display: grid; align-content: start; gap: var(--s4); padding-top: var(--s5); min-width: 0; }
+.ae-note > .sec-rule { max-width: none; }
+.ae-note > .sec-rule::before, .ae-note > .sec-rule::after { left: 0; right: 0; }
+.ae-note-head { display: grid; gap: var(--s3); }
+.ae-note-head h2 { color: var(--ink); font-size: var(--fs-h3); line-height: 1.04; letter-spacing: -.024em; }
+.ae-note-body { display: grid; gap: var(--s5); }
+.ae-note-body .prose p { max-width: 58ch; }
+.ae-note-wide { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--col-gap); }
+.ae-note-wide > .sec-rule, .ae-note-wide > .ae-note-head { grid-column: 1 / -1; }
+p.ae-note { display: block; padding-top: 0; }   /* the i128 / f64 / f32 line is a label, not a note column */
+.ae-note-wide > .ae-note-body { grid-column: 1 / -1; grid-template-columns: subgrid; align-items: start; }
+.ae-note-wide .ae-plate { margin-top: 0; }
+/* §11 would sit alone in the left column: run it as a closing strip, head left, body right */
+.ae-notes > #next { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--col-gap); align-items: start; }
+.ae-notes > #next > .sec-rule { grid-column: 1 / -1; }
+@media (max-width: 47.99rem) {
+  .ae-notes { grid-template-columns: minmax(0, 1fr); gap: var(--s7); }
+  .ae-note-wide, .ae-note-wide > .ae-note-body, .ae-notes > #next { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ── 5. Proof: the original table, plus a band for each row's tolerance ─────────── */
+.ae-table { display: grid; gap: var(--s3); }
+.ae-table .table-scroll { position: relative; }
+.proof-table { width: 100%; }
+.proof-table caption { caption-side: top; text-align: left; padding-bottom: var(--s3); }
+.proof-table th, .proof-table td { padding: .95rem 1.25rem .95rem 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: baseline; }
+.proof-table thead th { padding-block: .6rem; border-bottom-color: var(--rule-strong); font-size: var(--fs-label); line-height: 1.35; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); white-space: nowrap; }
+.proof-table tbody th { font: 400 var(--fs-claim)/1.4 var(--serif); color: var(--ink); width: 42%; }
+.proof-table td { color: var(--ink-2); white-space: nowrap; }
+.proof-table td.sim { color: var(--ink); }
+.proof-table .tol, .proof-table .tol-h { padding-right: 0; text-align: right; vertical-align: middle; }
+.proof-table tbody tr { transition: background-color var(--t1) linear; }
+@media (hover: hover) { .proof-table tbody tr:hover { background: var(--paper-2); } }
+.proof-table tbody tr:focus-within { background: var(--paper-2); }
+.tol-band { position: relative; display: inline-block; vertical-align: middle; width: 9.5rem; height: 18px; border: 1px solid var(--rule-strong); background: var(--paper-3); }
+.tol-c { position: absolute; left: 50%; top: -5px; bottom: -5px; width: 1px; margin-left: -.5px; background: var(--rule-strong); }
+.tol-m { position: absolute; left: calc(50% + var(--o) * 50%); top: 50%; width: 2px; height: 22px; margin: -11px 0 0 -1px; background-color: var(--hair); transition: background-color var(--t2) linear; }
+.tol-key { max-width: 66ch; }
+
+/* ── 6. The precision bench: "Can the GPU see one meter?" ───────────────────────── */
+.precision-lab.bench { margin-top: var(--space); padding-block: clamp(3rem, 6vw, 5.5rem); }
+.precision-lab .sec-head { margin-bottom: var(--s6); }
+.pl-grid { row-gap: var(--s6); }
+.pl-grid > * { grid-column: 3 / -1; }
+.pl-intro { display: grid; gap: var(--s4); justify-items: start; }
+.pl-intro select { margin-top: var(--s2); }
+.precision-output { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--col-gap); row-gap: var(--s4); padding-top: var(--s4); border-top: 1px solid var(--ink); }
+.pl-out { display: grid; align-content: start; gap: var(--s3); min-width: 0; }
+.pl-out + .pl-out { padding-left: var(--col-gap); border-left: 1px solid var(--rule); }
+.pl-out .fig { display: block; }
+.pl-spacing { grid-column: 1 / -1; font-size: clamp(1.1875rem, 1rem + .5vw, 1.4375rem); line-height: 1.4; max-width: 46ch; }
+.precision-figure { display: grid; gap: var(--s3); padding: clamp(1.1rem, 2.2vw, 2rem); background: var(--paper); }
+.precision-figure > figcaption { font-style: normal; margin-bottom: var(--s2); }
+.precision-track { --lab: 11rem; display: grid; grid-template-columns: var(--lab) minmax(0, 1fr); align-items: center; column-gap: var(--s5); min-height: 2.5rem; }
+.point-rail { position: relative; height: 2.5rem; margin-inline: 7px; }
+.point-rail::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--rule-strong); }
+.point-a, .point-b { position: absolute; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; rotate: 45deg; background: var(--ink); }
+.point-a { left: 0; }
+.point-b { left: 100%; }
+/* At true positions: after rounding, the world-space second point lands on the first. */
+.points-merged [data-world-point] { left: 0; background: var(--hair); box-shadow: 0 0 0 2px var(--paper); }
+.point-b.flash { animation: point-flash var(--t2) linear; }
+@keyframes point-flash { from { background-color: var(--hair); } }
+.point-axis { position: relative; display: flex; justify-content: space-between; margin-inline: 2px; padding-top: .55rem; border-top: 1px solid var(--rule-strong); font: 400 var(--fs-label)/1 var(--mono); color: var(--ink-2); }
+.pl-scrub { display: grid; gap: var(--s1); margin-top: var(--s4); padding-top: var(--s4); border-top: 1px solid var(--rule); }
+.pl-scrub > .label { color: var(--ink); }
+.pl-range { position: relative; }
+.pl-detents { position: absolute; left: 0; right: 0; top: calc(50% + 6px); height: 6px; display: flex; justify-content: space-between; padding-inline: .5px; pointer-events: none; }
+.pl-detents i { width: 1px; background: var(--rule-strong); }
+.scrub-labels { display: flex; justify-content: space-between; font: 400 var(--fs-label)/1 var(--mono); letter-spacing: .04em; color: var(--ink-2); }
+.precision-threshold { margin-top: var(--s4); font-size: var(--fs-claim); line-height: 1.45; color: var(--ink-2); max-width: 62ch; }
+
+@media (min-width: 72rem) {
+  /* The readouts sit beside the rails, so the figure and its scrub are read together. */
+  .precision-output { grid-column: 3 / span 4; grid-template-columns: 1fr; align-content: start; }
+  .pl-out + .pl-out { padding-left: 0; border-left: 0; padding-top: var(--s4); border-top: 1px solid var(--rule); }
+  .precision-figure { grid-column: 7 / -1; }
+  .precision-track { --lab: 9rem; }
+}
+
+/* ── 7. From 1 parsec out to the Moon ─────────────────────────────────────────────── */
+.g2m-highlights { border-bottom: 1px solid var(--rule); }
+.g2m-highlights li { padding-block: var(--s3); border-top: 1px solid var(--rule); max-width: 62ch; }
+.g2m-limits { max-width: 56ch; }
+.g2m-credits-wrap summary { color: var(--ink); }
+.g2m-credits p { margin-top: var(--s3); font-style: italic; font-size: var(--fs-caption); line-height: 1.5; color: var(--ink-2); max-width: 66ch; }
+.g2m-credits a { color: var(--ink); }
+@media (min-width: 72rem) {
+  .cr-cols { columns: 2; column-gap: calc(var(--col-gap) * 2); }
+  .cr-cols p { break-inside: avoid; }
+  .cr-cols p:first-child { margin-top: var(--s2); }
+}
+
+/* ── 8. Responsive ───────────────────────────────────────────────────────────────── */
+@media (max-width: 71.99rem) {
+  .ae-says .lead { grid-column: 1 / -1; }
+  .ae-dl > .measure { grid-column: span 6; }
+  .ae-dl > .measure:nth-child(3)::before { display: none; }
+  .ae-win-cat, .ae-win-wide { grid-column: 1 / -1; }
+  .film-cap > .film-cap-text { grid-column: 1 / -1; }
+  .ae-side > .plate-head, .ae-side > .plate-frame, .ae-side-notes { grid-column: 1 / -1; }
+  .ae-side-notes { align-self: start; }
+  .ae-side-notes .caption { max-width: 66ch; }
+  .ae-body > *, .ae-body > .ae-plate, .ae-body > .ae-table, .ae-body > .g2m-credits-wrap, .pl-grid > * { grid-column: 1 / -1; }
+}
+@media (max-width: 63.99rem) {
+  .proof-table { min-width: 44rem; }
+  .proof-table tbody th { position: sticky; left: 0; z-index: 1; background: var(--paper); min-width: 14rem; width: auto; box-shadow: 1px 0 0 var(--rule); padding-left: 0; }
+  .proof-table tbody tr:hover th, .proof-table tbody tr:focus-within th { background: var(--paper-2); }
+}
+/* Phone: the proof table reads as a stack of records (test, then theory / simulated /
+   tolerance under their own labels, then the band); no sideways scrolling. */
+@media (max-width: 47.99rem) {
+  .ae-table .table-scroll { overflow: visible; }
+  .proof-table { min-width: 0; }
+  .proof-table, .proof-table tbody { display: block; }
+  .proof-table caption { display: block; }
+  .proof-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .proof-table tbody tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--s4); row-gap: var(--s2); padding-block: var(--s4); border-bottom: 1px solid var(--rule); }
+  .proof-table tbody th { grid-column: 1 / -1; position: static; min-width: 0; width: auto; box-shadow: none; background: none; border: 0; padding: 0; }
+  .proof-table tbody tr:hover th, .proof-table tbody tr:focus-within th { background: none; }
+  .proof-table td { display: block; border: 0; padding: 0; white-space: normal; }
+  .proof-table td[data-k]::before { content: attr(data-k); display: block; margin-bottom: .3rem; font: 400 var(--fs-label)/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+  .proof-table td.tol { grid-column: 1 / -1; text-align: left; padding-top: var(--s1); }
+  .proof-table .tol-band { width: 100%; }
+}
+@media (max-width: 47.99rem) {
+  .precision-output { grid-template-columns: 1fr; }
+  .pl-out + .pl-out { padding-left: 0; border-left: 0; padding-top: var(--s4); border-top: 1px solid var(--rule); }
+  .precision-track { --lab: 7.5rem; column-gap: var(--s3); }
+  .plate-film .plate-frame { width: 100%; }
+}
+@media (max-width: 22.5rem) {
+  .ae-dl > .measure { grid-column: 1 / -1; }
+  .ae-dl > .measure + .measure::before { display: none; }
+  .ae-dl > .measure + .measure { padding-top: var(--s4); border-top: 1px solid var(--rule); }
+}
+@media (forced-colors: active) {
+  .tol-m, .point-a, .point-b { forced-color-adjust: none; background: Highlight; }
+  .tol-c, .point-rail::before { background: CanvasText; }
+}
+@media print {
+  .film-band { background: none; color: inherit; }
+}
+.plate-head > .label:first-child { flex: none; white-space: nowrap; }
+
+/* ── Callouts on a plate (moved from instrument.css; behaviour in inst-callouts.js) ── */
+.callouts { position: absolute; inset: 0; z-index: 1; visibility: hidden; opacity: 0; transition: opacity var(--t2) linear, visibility 0s linear var(--t2); counter-reset: co; pointer-events: none; }
+.callout { position: absolute; left: var(--x); top: var(--y); width: 0; height: 0; counter-increment: co; }
+.callout::before { content: ""; position: absolute; left: -4.5px; top: -4.5px; width: 9px; height: 9px; border: 1px solid var(--on-plate); border-radius: 50%; }
+.callout { --dx: 1; --dy: 1; }
+.callout { font: italic 400 .9375rem/1.35 var(--serif); color: var(--on-plate); }
+.callout::after { content: ""; position: absolute; left: 0; top: 0; width: 28px; height: 1px; background: var(--on-plate); transform-origin: 0 0; transform: rotate(calc(var(--dx) * var(--dy) * 45deg)) scaleX(var(--dx)); }
+.callout-text { position: absolute; width: max-content; max-width: 22ch; padding: .45rem .6rem; background: color-mix(in srgb, var(--plate) 88%, transparent); left: calc(var(--dx) * 20px); top: calc(var(--dy) * 20px); translate: calc((var(--dx) - 1) * 50%) calc((var(--dy) - 1) * 50%); }
+.callout-text .label { display: block; color: var(--on-plate); margin-bottom: .2rem; }
+.callout.cx-l { --dx: -1; }
+.callout.cy-t { --dy: -1; }
+.plate.callouts-on .callouts { visibility: visible; opacity: 1; transition-delay: 0s; }
+@media (hover: hover) and (pointer: fine) { .plate[data-callouts]:hover .callouts { visibility: visible; opacity: .7; transition-delay: 0s; } .plate.callouts-on:hover .callouts { opacity: 1; } }
+html:not(.inst) .callouts, html:not(.inst) .callout-toggle { display: none; }
+
+@media (max-width: 47.99rem) {
+  .callouts { display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; padding: 6px; }
+  .callout { position: static; width: auto; height: auto; }
+  .callout::before { left: var(--x); top: var(--y); width: 18px; height: 18px; margin: -9px 0 0 -9px; content: counter(co); display: grid; place-items: center; font: 400 .625rem/1 var(--mono); font-style: normal; background: var(--plate-veil); }
+  .callout::after { display: none; }
+  .callout-text { position: static; translate: none; max-width: none; width: auto; }
+  .callout-text .label::before { content: counter(co) " · "; }
+}
+/* The pager closes the page as it closes every case study. */
+.case-pager { margin-top: var(--space); }
