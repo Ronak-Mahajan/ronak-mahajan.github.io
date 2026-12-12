@@ -257,3 +257,12 @@ figcaption { color: var(--mute); font-size: .84rem; margin-top: .53rem; }
 .scale dd{margin:0;font:400 clamp(1.9rem,3.4vw,2.9rem)/1.05 var(--serif);letter-spacing:-.04em;font-variant-numeric:lining-nums}
 .scale dt{font-size:.9rem;line-height:1.4;color:var(--mute)}
 @media(max-width:44rem){.scale{grid-template-columns:1fr 1fr}}
+.g2m-v2{margin-block:2.4rem;border-top:1px solid var(--rule);padding-top:2rem}
+.g2m-v2 h2{font-size:2.15rem;margin-bottom:.65rem}
+.g2m-v2>p{max-width:66ch}
+.g2m-highlights{max-width:66ch;margin:1rem 0 0 1.2rem;font:1.1rem/1.6 var(--serif)}
+.g2m-highlights li+li{margin-top:.4rem}
+.g2m-v2 .case-annotation{margin-top:.9rem}
+.g2m-credits{margin-top:1rem;font-size:.84rem;color:var(--mute)}
+.g2m-credits summary{cursor:pointer}
+.g2m-credits p{margin-top:.5rem;max-width:75ch}

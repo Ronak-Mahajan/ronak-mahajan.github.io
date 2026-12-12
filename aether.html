@@ -14,7 +14,7 @@
   <meta property="og:image" content="https://ronak-mahajan.github.io/media/aether.jpg">
   <link rel="canonical" href="https://ronak-mahajan.github.io/aether.html">
   <link rel="icon" href="./media/favicon.png">
-  <link rel="stylesheet" href="./style.css?v=demo-1">
+  <link rel="stylesheet" href="./style.css?v=g2m-v2-1">
 
   <script defer src="./site.js?v=exhibits-2"></script>
   <title>Aether Engine | Ronak Mahajan</title>
@@ -88,6 +88,37 @@
       <div class="scrub-labels" aria-hidden="true"><span>1 km</span><span>150M km</span></div>
       <p class="precision-threshold">Try the two stops near 16,777 km. Moving the origin from 16,777,215 m to 16,777,216 m doubles the spacing between floats. The second point then rounds onto the first.</p>
     </figure>
+  </section>
+  <!-- Claims come from aether-demo-portfolio-writeup.md, v2 MEASURED rows 1, 5, 11, 25, 35-39 and sections 1 and 3. -->
+  <section class="g2m-v2" id="galaxy-to-moon-v2" aria-labelledby="g2m-v2-title">
+    <h2 id="g2m-v2-title">From 1 parsec out to the Moon, in 47 seconds</h2>
+    <p>One unbroken camera path in Aether, rendered frame by frame offline, not live. It starts about 1 parsec (206,000 AU) from the Moon, falls through the Solar System to the Earth, swings to the Moon, and ends 140 km above it. A Rust and wgpu engine drew it, built by AI coding agents I directed, and a CPU test checked the path before any rendering.</p>
+    <figure class="aether-case-art aether-demo">
+      <video controls muted playsinline preload="metadata" width="1920" height="1080" poster="./media/galaxy-to-moon-v2-poster.webp" src="./media/galaxy-to-moon-v2-web.mp4" aria-label="47-second silent video: a camera flight from 1 parsec out, past the Earth, to 140 kilometers above the Moon">
+        <track kind="captions" src="./media/galaxy-to-moon-v2-captions.vtt" srclang="en" label="English">
+      </video>
+      <figcaption>Galaxy to Moon, 47 seconds, 1920 by 1080 at 60 frames per second. No sound.</figcaption>
+    </figure>
+    <ul class="g2m-highlights">
+      <li>47 s and 2,820 frames at 60 fps. Near-black frames add up to 3.47 s, against 26.7 s in my first version, and no frame is blank.</li>
+      <li>The Earth fills at least 30% of the frame height for 4.22 s (12.98 to 17.18 s), and 44 to 52% from 13.2 to 17 s.</li>
+      <li>The shot ends 140 km above the Moon, about 175 km south of the Apollo 11 landing site, with the site in frame.</li>
+      <li>The clock is held at one instant (2027-07-11 12:00 TDB), so this is a flight through a frozen moment, not a journey at real speed.</li>
+    </ul>
+    <p class="case-annotation">Limits: the Sun is under 20 pixels across (at 1080p) for the first 7.33 s. The Moon is never shown as a crescent (gibbous only), and lunar relief shading improvements are not in this render. Rendered offline, not real time.</p>
+    <details class="g2m-credits" open><summary>Credits</summary>
+      <p>Land and sea colour: NASA Blue Marble: Next Generation (July 2004); clouds: NASA 'Blue Marble: Clouds' (published 2002), one fixed picture; sea outline: NOAA ETOPO 2022. Clouds: thickness and heights estimated; their relief is artistic. Sea: glint and deep water calculated, bright shallows from the picture; wind and water clarity artistic. City lights brightened: NASA Black Marble 2016 (NASA Earth Observatory, Suomi NPP VIIRS), contrast artistic. Moonlight is artistic. Blue Marble: Next Generation was produced by Reto Stockli, NASA Earth Observatory (NASA Goddard Space Flight Center). Ozone: Serdyuchenko et al. (2014), Gorshelev et al. (2014). Sea water: Pope and Fry (1997), Smith and Baker (1981).</p>
+      <p>Stars: ESA/Gaia/DPAC (Gaia DR3, CC BY-NC 3.0 IGO, non-commercial) and ESA Hipparcos; Gaia Collaboration, Vallenari et al. (2023), A&amp;A 674, A1; non-commercial student/portfolio use only.</p>
+      <p>Star brightness (some stars): derived from the PHOENIX model spectra (Husser et al. 2013, A&amp;A 553, A6; G&ouml;ttingen Spectral Library) and the Castelli&ndash;Kurucz ATLAS9 grid (Castelli &amp; Kurucz 2003, IAU Symposium 210; via STScI/MAST); only derived values are used, no model data is redistributed.</p>
+      <p>Star temperatures, dust correction: Edenhofer et al. (2024), <a href="https://doi.org/10.5281/zenodo.10658339">doi:10.5281/zenodo.10658339</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, modified; Vergely, Lallement and Cox (2022), A&amp;A 664, A174 (VizieR J/A+A/664/A174).</p>
+      <p>Galaxies: Huchra et al. (2012), ApJS 199, 26 (2MRS); Tully et al. (2023), ApJ 944, 94 (Cosmicflows-4); Dálya et al. (2022), MNRAS 514, 1403 (GLADE+); via VizieR (CDS, Strasbourg); GLADE+ draws on WFAU (WISExSCOS, 2MPZ) and HyperLEDA. OpenNGC, Mattia Verga (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>), modified; OpenNGC uses the NASA/IPAC Extragalactic Database (NED), operated by the Jet Propulsion Laboratory, California Institute of Technology, under contract with NASA, the HyperLeda database (leda.univ-lyon1.fr) and the SIMBAD database (CDS, Strasbourg).</p>
+      <p>Cinematic display (artistic): glare 2.0 %, filmic curve, white balance, static dither.</p>
+      <p>Moon surface: LROC WAC 643 nm empirically normalised mosaic (WAC_EMP, LRO-L-LROC-5-RDR-V1.0, NASA Planetary Data System), NASA/GSFC/Arizona State University; Boyd, Robinson and Sato (2012), Lunar Reconnaissance Orbiter wide angle camera photometry: an empirical solution, LPSC 43, abstract #2795. Single-channel grey, with one constant tint.</p>
+      <p>Moon heights and albedo slope: Lunar Orbiter Laser Altimeter gridded data records (LDEM and LDAM, LRO-L-LOLA-4-GDR-V1.0), LOLA Science Team at NASA Goddard, NASA PDS Geosciences Node; Smith et al. (2010), Space Sci. Rev. 150, 209.</p>
+      <p>Moon brightness calibration: Payne et al. (2025), <a href="https://doi.org/10.5281/zenodo.17470005">doi:10.5281/zenodo.17470005</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, modified; TSIS-1 Hybrid Solar Reference Spectrum, Coddington et al. (2021), Geophys. Res. Lett. 48, e2020GL091709, data from LASP LISIRD.</p>
+      <p>Positions: JPL planetary and lunar ephemeris DE440 (Park, Folkner, Williams and Boggs 2021, AJ 161, 105), from NASA/JPL NAIF; trimmed and repacked by AetherEngine (modified).</p>
+      <p>Apollo Lunar Module model: NASA 3D Resources, “Apollo Lunar Module” (free and without copyright). No NASA endorsement is implied.</p>
+    </details>
   </section>
   <div class="case-body">
     <section><h2>Fly anywhere</h2><div><p>Search for a star, planet or galaxy by name and the autopilot takes you there, or fly yourself with full six-degree freedom. Skim real terrain on Mars, hang above Saturn while its shadow falls across the rings, then watch starlight split into multiple images around a spinning black hole.</p><p>Point the built-in spectrometer at the sky and it computes the spectra of up to 256 stars at once, from near-ultraviolet to infrared.</p></div></section>
